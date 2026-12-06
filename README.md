@@ -1,7 +1,9 @@
 # DRMfixer
 
-**Защищённое видео в любом браузере.**
+**Защищённое видео в любом браузере.**  
 *Protected video in any browser.*
+
+Сайт / Website: [drmfixer.madiseit.com](https://drmfixer.madiseit.com)
 
 Включает защищённое видео (DRM, Widevine) в браузерах, где оно не работает, и следит, чтобы оно не слетало после обновлений.
 

@@ -1,0 +1,41 @@
+---
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DRMfixer</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://drmfixer.madiseit.com/en/" />
+    <link rel="alternate" hreflang="ru" href="https://drmfixer.madiseit.com/ru/" />
+    <link rel="alternate" hreflang="en" href="https://drmfixer.madiseit.com/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://drmfixer.madiseit.com/en/" />
+    <script is:inline>
+      (function () {
+        var langs = navigator.languages && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || 'en'];
+        var ruFamily = langs.some(function (l) {
+          var code = String(l || '').toLowerCase().split('-')[0];
+          return code === 'ru' || code === 'be' || code === 'kk';
+        });
+        window.location.replace(ruFamily ? '/ru/' : '/en/');
+      })();
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=/en/" />
+    </noscript>
+  </head>
+  <body style="font-family: system-ui, sans-serif; padding: 2rem;">
+    <main>
+      <h1>DRMfixer</h1>
+      <p>Choose your language / Выберите язык:</p>
+      <ul>
+        <li><a href="/en/">English</a></li>
+        <li><a href="/ru/">Русский</a></li>
+      </ul>
+    </main>
+  </body>
+</html>

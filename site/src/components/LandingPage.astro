@@ -1,0 +1,687 @@
+---
+import { SITE_CONTENT, type SiteLang } from '../data/content';
+import { PLATFORMS } from '../data/platforms';
+import { GITHUB_REPO_URL, type ReleaseSummary } from '../data/releases';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  lang: SiteLang;
+  release: ReleaseSummary;
+}
+
+const { lang, release } = Astro.props;
+const c = SITE_CONTENT[lang];
+const isRu = lang === 'ru';
+const winAsset = release.assets.windows;
+
+const softwareJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'DRMfixer',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Windows, macOS, Linux',
+  softwareVersion: release.version,
+  license: 'https://opensource.org/licenses/MIT',
+  url: `https://drmfixer.madiseit.com/${lang}/`,
+  downloadUrl: winAsset.downloadUrl,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description: c.seo.description,
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: c.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+
+const heroPayload = {
+  windows: {
+    cta: PLATFORMS[0].heroCta[lang],
+    url: release.assets.windows.downloadUrl,
+    meta: release.assets.windows.available
+      ? `v${release.version}${release.assets.windows.sizeLabel ? ` · ${release.assets.windows.sizeLabel}` : ''}`
+      : `${c.hero.metaPrefix.replace('{version}', release.version)} · ${c.hero.metaSoon}`,
+  },
+  macos: {
+    cta: PLATFORMS[1].heroCta[lang],
+    url: release.assets.macos.available ? release.assets.macos.downloadUrl : '#download',
+    meta: release.assets.macos.available
+      ? `v${release.version}${release.assets.macos.sizeLabel ? ` · ${release.assets.macos.sizeLabel}` : ''} · ${PLATFORMS[1].badge[lang]}`
+      : `${PLATFORMS[1].badge[lang]} · ${c.hero.metaSoon}`,
+  },
+  linux: {
+    cta: PLATFORMS[2].heroCta[lang],
+    url: release.assets.linux.available ? release.assets.linux.downloadUrl : '#download',
+    meta: release.assets.linux.available
+      ? `v${release.version}${release.assets.linux.sizeLabel ? ` · ${release.assets.linux.sizeLabel}` : ''} · ${PLATFORMS[2].badge[lang]}`
+      : `${PLATFORMS[2].badge[lang]} · ${c.hero.metaSoon}`,
+  },
+};
+
+const shotsBase = `/shots/${lang}`;
+---
+
+<BaseLayout
+  lang={lang}
+  title={c.seo.title}
+  description={c.seo.description}
+  canonicalPath={`/${lang}/`}
+  ogTitle={c.seo.ogTitle}
+  ogDescription={c.seo.ogDescription}
+  jsonLd={[softwareJsonLd, faqJsonLd]}
+>
+  <div class="px-3 py-3 sm:px-5 sm:py-5">
+    <!-- 1. Floating capsule menu -->
+    <header class="sticky top-2 z-40 mx-auto max-w-[1120px]">
+      <nav
+        aria-label={isRu ? 'Навигация' : 'Navigation'}
+        class="flex flex-wrap items-center justify-between gap-2 rounded-full border border-[var(--night-line)] bg-[var(--night)]/95 px-3 py-2 text-[var(--on-night)] backdrop-blur-md"
+      >
+        <a
+          href={`/${lang}/`}
+          class="inline-flex items-center gap-2.5 rounded-full px-2 py-1 text-sm font-bold tracking-tight"
+        >
+          <img src="/favicon.svg" alt="" width="24" height="24" class="size-6 rounded-[6px]" />
+          <span>DRMfixer</span>
+        </a>
+
+        <div class="hidden items-center gap-5 text-[13px] text-[var(--night-muted)] md:flex">
+          <a href="#problem" class="transition-colors hover:text-[var(--on-night)]">{c.nav.problem}</a>
+          <a href="#how" class="transition-colors hover:text-[var(--on-night)]">{c.nav.how}</a>
+          <a href="#compatibility" class="transition-colors hover:text-[var(--on-night)]">{c.nav.works}</a>
+          <a href="#faq" class="transition-colors hover:text-[var(--on-night)]">{c.nav.faq}</a>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <a
+            href="#download"
+            class="inline-flex items-center rounded-full bg-[var(--brand-btn)] px-3.5 py-1.5 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
+          >
+            {c.nav.download}
+          </a>
+          <a
+            href={c.nav.otherLangHref}
+            class="inline-flex h-8 items-center rounded-full border border-[var(--night-line)] px-2.5 text-xs font-semibold text-[var(--on-night)] transition-colors hover:bg-white/10"
+          >
+            {c.nav.otherLangLabel}
+          </a>
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label={c.nav.themeToggleLabel}
+            class="inline-flex size-8 items-center justify-center rounded-full border border-[var(--night-line)] text-xs text-[var(--on-night)] transition-colors hover:bg-white/10"
+          >
+            <span aria-hidden="true" id="theme-icon">◐</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="max-w-page mt-4 space-y-5 sm:mt-5 sm:space-y-6">
+      <!-- 2. Hero (dark plate) -->
+      <section class="plate plate-night">
+        <div class="grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr]">
+          <div>
+            <span
+              class="inline-flex items-center rounded-full border border-[var(--night-line)] bg-white/5 px-3 py-1 text-xs font-medium text-[var(--night-muted)]"
+            >
+              {c.hero.badge.replace('{version}', release.version)}
+            </span>
+
+            <h1 class="mt-4 text-[40px] leading-[1.05] font-bold tracking-[-0.03em] sm:text-[54px]">
+              {c.hero.h1Line1}
+              <br />
+              {c.hero.h1Line2}
+            </h1>
+
+            <p class="mt-4 max-w-[540px] text-[15px] leading-relaxed text-[var(--night-muted)] sm:text-[16px]">
+              {c.hero.subtitle}
+            </p>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                id="hero-cta"
+                href={heroPayload.windows.url}
+                class="inline-flex items-center rounded-full bg-[var(--brand-btn)] px-5 py-3 text-[15px] font-semibold text-white transition-opacity hover:opacity-90"
+              >
+                {heroPayload.windows.cta}
+              </a>
+              <a
+                href={GITHUB_REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center rounded-full border border-[var(--night-line)] px-5 py-3 text-[15px] font-semibold text-[var(--on-night)] transition-colors hover:bg-white/10"
+              >
+                {c.hero.github}
+              </a>
+            </div>
+
+            <p id="hero-meta" class="mt-3 text-xs font-medium text-[var(--night-muted)]">
+              {heroPayload.windows.meta}
+            </p>
+            <p class="mt-1.5 text-xs text-[var(--night-muted)]">{c.hero.facts}</p>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            <figure class="overflow-hidden rounded-[16px] border border-[var(--night-line)] bg-[#0b0b0c] p-2">
+              <picture>
+                <source
+                  srcset={`${shotsBase}/hero-home-dark-sm.webp 640w, ${shotsBase}/hero-home-dark.webp 1600w`}
+                  sizes="(max-width: 768px) 92vw, 460px"
+                  type="image/webp"
+                />
+                <img
+                  src={`${shotsBase}/hero-home-dark.webp`}
+                  alt={c.hero.afterAlt}
+                  width="960"
+                  height="960"
+                  loading="eager"
+                  decoding="async"
+                  class="w-full rounded-[12px] object-cover"
+                />
+              </picture>
+              <figcaption class="px-2 pt-2 pb-1 text-xs text-[var(--night-muted)]">
+                {c.hero.afterCaption}
+              </figcaption>
+            </figure>
+
+            <figure class="overflow-hidden rounded-[16px] border border-[var(--night-line)] bg-[#0b0b0c] p-2">
+              <picture>
+                <source
+                  srcset={`${shotsBase}/before-error-dark-sm.webp 640w, ${shotsBase}/before-error-dark.webp 1600w`}
+                  sizes="(max-width: 768px) 92vw, 460px"
+                  type="image/webp"
+                />
+                <img
+                  src={`${shotsBase}/before-error-dark.webp`}
+                  alt={c.hero.beforeAlt}
+                  width="960"
+                  height="540"
+                  loading="eager"
+                  decoding="async"
+                  class="w-full rounded-[12px] object-cover"
+                />
+              </picture>
+              <figcaption class="px-2 pt-2 pb-1 text-xs text-[var(--night-muted)]">
+                {c.hero.beforeCaption}
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Problem (light surface plate) -->
+      <section id="problem" class="plate plate-surface">
+        <h2 class="text-[28px] leading-[1.12] font-bold tracking-[-0.02em] sm:text-[36px]">
+          {c.problem.title}
+        </h2>
+        <p class="mt-3 max-w-[740px] text-[15px] leading-relaxed text-[var(--muted)]">
+          {c.problem.directAnswer}
+        </p>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          {
+            c.problem.cards.map((card) => (
+              <article class="rounded-[16px] border border-[var(--line)] bg-[var(--bg)] p-5">
+                <h3 class="text-base font-bold">{card.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">{card.body}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="mt-6 rounded-[16px] border border-[var(--line)] bg-[var(--bg)] p-5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+            {c.problem.errorsTitle}
+          </p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {
+              c.problem.errors.map((errText) => (
+                <code class="rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium">
+                  {errText}
+                </code>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. How it works (sand plate) -->
+      <section id="how" class="plate plate-sand">
+        <div class="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <h2 class="text-[28px] leading-[1.12] font-bold tracking-[-0.02em] sm:text-[36px]">
+              {c.how.title}
+            </h2>
+            <ol class="mt-6 space-y-4">
+              {
+                c.how.steps.map((step) => (
+                  <li class="flex items-start gap-3.5 rounded-[16px] border border-[var(--line)] bg-[var(--bg)]/85 p-4 text-[var(--ink)]">
+                    <span class="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--brand-btn)] text-xs font-bold text-white">
+                      {step.num}
+                    </span>
+                    <span class="text-sm leading-relaxed font-medium">{step.text}</span>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="mt-4 text-sm text-[var(--tint-muted)]">{c.how.note}</p>
+          </div>
+
+          <figure class="overflow-hidden rounded-[16px] border border-[var(--line)] bg-[var(--bg)] p-2">
+            <picture>
+              <source
+                srcset={`${shotsBase}/row-expanded-light-sm.webp 640w, ${shotsBase}/row-expanded-light.webp 1600w`}
+                sizes="(max-width: 768px) 92vw, 440px"
+                type="image/webp"
+              />
+              <img
+                src={`${shotsBase}/row-expanded-light.webp`}
+                alt={c.how.expandedAlt}
+                width="960"
+                height="960"
+                loading="lazy"
+                decoding="async"
+                class="w-full rounded-[12px] object-cover"
+              />
+            </picture>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 5. Keep it working (lavender plate) -->
+      <section class="plate plate-lavender">
+        <div class="mx-auto max-w-[780px] text-center">
+          <h2 class="text-[28px] leading-[1.12] font-bold tracking-[-0.02em] sm:text-[36px]">
+            {c.resilient.title}
+          </h2>
+          <p class="mt-3 text-[15px] leading-relaxed text-[var(--tint-muted)]">{c.resilient.body1}</p>
+          <p class="mt-2 text-sm font-medium text-[var(--on-tint)]">{c.resilient.body2}</p>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          {
+            c.resilient.points.map((pt) => (
+              <div class="rounded-[16px] border border-[var(--line)] bg-[var(--bg)]/85 p-5 text-[var(--ink)]">
+                <h3 class="text-base font-bold">{pt.title}</h3>
+                <p class="mt-1.5 text-sm text-[var(--muted)]">{pt.body}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <figure class="mx-auto mt-6 max-w-[440px] overflow-hidden rounded-[16px] border border-[var(--line)] bg-[#0b0b0c] p-2">
+          <picture>
+            <source
+              srcset={`${shotsBase}/tray-light-sm.webp 640w, ${shotsBase}/tray-light.webp 1600w`}
+              sizes="(max-width: 768px) 92vw, 440px"
+              type="image/webp"
+            />
+            <img
+              src={`${shotsBase}/tray-light.webp`}
+              alt={c.resilient.trayAlt}
+              width="960"
+              height="640"
+              loading="lazy"
+              decoding="async"
+              class="w-full rounded-[12px] object-cover"
+            />
+          </picture>
+        </figure>
+      </section>
+
+      <!-- 6. What works (light surface plate) -->
+      <section id="compatibility" class="plate plate-surface">
+        <div class="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+          <div>
+            <h2 class="text-[28px] leading-[1.12] font-bold tracking-[-0.02em] sm:text-[36px]">
+              {c.compatibility.title}
+            </h2>
+
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-[16px] border border-[var(--line)] bg-[var(--bg)] p-5">
+                <div class="flex items-center gap-2">
+                  <span aria-hidden="true" class="size-2.5 rounded-full bg-[#34c759]"></span>
+                  <h3 class="text-sm font-bold">{c.compatibility.worksTitle}</h3>
+                </div>
+                <ul class="mt-3 space-y-1.5 text-sm text-[var(--muted)]">
+                  {c.compatibility.worksItems.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+
+              <div class="rounded-[16px] border border-[var(--line)] bg-[var(--bg)] p-5">
+                <div class="flex items-center gap-2">
+                  <span aria-hidden="true" class="size-2.5 rounded-full bg-[#8e8e93]"></span>
+                  <h3 class="text-sm font-bold">{c.compatibility.limitedTitle}</h3>
+                </div>
+                <ul class="mt-3 space-y-1.5 text-sm text-[var(--muted)]">
+                  {c.compatibility.limitedItems.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            </div>
+
+            <p class="mt-4 text-sm leading-relaxed text-[var(--muted)]">
+              {c.compatibility.limitedNote}
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-[16px] border border-[var(--line)] bg-[var(--bg)] p-2">
+            <picture>
+              <source
+                srcset={`${shotsBase}/help-light-sm.webp 640w, ${shotsBase}/help-light.webp 1600w`}
+                sizes="(max-width: 768px) 92vw, 440px"
+                type="image/webp"
+              />
+              <img
+                src={`${shotsBase}/help-light.webp`}
+                alt={c.compatibility.helpAlt}
+                width="960"
+                height="960"
+                loading="lazy"
+                decoding="async"
+                class="w-full rounded-[12px] object-cover"
+              />
+            </picture>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 7. Security (dark plate) -->
+      <section class="plate plate-night">
+        <div class="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+          <div class="space-y-4">
+            <h2 class="text-[28px] leading-[1.12] font-bold tracking-[-0.02em] sm:text-[36px]">
+              {c.security.title}
+            </h2>
+            <p class="text-[15px] leading-relaxed text-[var(--night-muted)]">{c.security.p1}</p>
+            <p class="text-[15px] leading-relaxed text-[var(--night-muted)]">{c.security.p2}</p>
+            <p class="text-sm font-semibold text-[var(--accent)]">{c.security.p3}</p>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-2">
+            <figure class="overflow-hidden rounded-[16px] border border-[var(--night-line)] bg-[#0b0b0c] p-2">
+              <picture>
+                <source
+                  srcset={`${shotsBase}/settings-light-sm.webp 640w, ${shotsBase}/settings-light.webp 1600w`}
+                  sizes="(max-width: 768px) 45vw, 240px"
+                  type="image/webp"
+                />
+                <img
+                  src={`${shotsBase}/settings-light.webp`}
+                  alt={c.security.settingsAlt}
+                  width="960"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full rounded-[12px] object-cover"
+                />
+              </picture>
+            </figure>
+
+            <figure class="overflow-hidden rounded-[16px] border border-[var(--night-line)] bg-[#0b0b0c] p-2">
+              <picture>
+                <source
+                  srcset={`${shotsBase}/failed-light-sm.webp 640w, ${shotsBase}/failed-light.webp 1600w`}
+                  sizes="(max-width: 768px) 45vw, 240px"
+                  type="image/webp"
+                />
+                <img
+                  src={`${shotsBase}/failed-light.webp`}
+                  alt={c.security.failedAlt}
+                  width="960"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full rounded-[12px] object-cover"
+                />
+              </picture>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Comparison (sand plate) -->
+      <section class="plate plate-sand">
+        <h2 class="text-[28px] leading-[1.12] font-bold tracking-[-0.02em] sm:text-[36px]">
+          {c.comparison.title}
+        </h2>
+
+        <div class="mt-6 overflow-x-auto rounded-[16px] border border-[var(--line)] bg-[var(--bg)] text-[var(--ink)]">
+          <table class="w-full min-w-[620px] border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-[var(--line)] bg-[var(--surface)]">
+                <th class="p-4 font-semibold"></th>
+                {c.comparison.columns.map((col) => <th class="p-4 font-bold">{col}</th>)}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--line)]">
+              {
+                c.comparison.rows.map((row) => (
+                  <tr>
+                    <th scope="row" class="p-4 font-semibold">
+                      {row.label}
+                    </th>
+                    {row.values.map((val) => (
+                      <td class="p-4 text-[var(--muted)]">{val}</td>
+                    ))}
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-xs text-[var(--tint-muted)]">{c.comparison.disclaimer}</p>
+      </section>
+
+      <!-- 9. FAQ (surface plate, native <details> accordion) -->
+      <section id="faq" class="plate plate-surface">
+        <div class="mx-auto max-w-[760px]">
+          <h2 class="text-center text-[28px] leading-[1.12] font-bold tracking-[-0.02em] sm:text-[36px]">
+            {c.faq.title}
+          </h2>
+
+          <div class="mt-6 divide-y divide-[var(--line)] overflow-hidden rounded-[16px] border border-[var(--line)] bg-[var(--bg)]">
+            {
+              c.faq.items.map((item) => (
+                <details class="group">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[15px] font-semibold">
+                    <span>{item.q}</span>
+                    <span
+                      aria-hidden="true"
+                      class="shrink-0 text-lg text-[var(--muted)] transition-transform group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p class="px-5 pb-4 text-sm leading-relaxed text-[var(--muted)]">{item.a}</p>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Download (dark plate, 3 platforms + macOS/Linux paths) -->
+      <section id="download" class="plate plate-night">
+        <div class="text-center">
+          <h2 class="text-[28px] leading-[1.12] font-bold tracking-[-0.02em] sm:text-[36px]">
+            {c.download.title}
+          </h2>
+          <p class="mt-2 text-sm text-[var(--night-muted)]">{c.download.subtitle}</p>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          {
+            PLATFORMS.map((plat) => {
+              const asset = release.assets[plat.id];
+              const btnLabel = asset.available
+                ? plat.heroCta[lang]
+                : `${c.download.soon} · ${plat.name}`;
+              return (
+                <article
+                  data-platform-card={plat.id}
+                  class="flex flex-col justify-between rounded-[16px] border border-[var(--night-line)] bg-white/5 p-5 transition-colors"
+                >
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-lg font-bold">{plat.name}</h3>
+                      <span
+                        class={
+                          plat.status === 'stable'
+                            ? 'rounded-full bg-[#34c759]/20 px-2.5 py-0.5 text-xs font-semibold text-[#4ade80]'
+                            : 'rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-medium text-[var(--night-muted)]'
+                        }
+                      >
+                        {plat.badge[lang]}
+                      </span>
+                    </div>
+                    <p class="text-xs text-[var(--night-muted)]">{plat.packageKind[lang]}</p>
+                    <p class="text-xs text-[var(--night-muted)]">{plat.requirements[lang]}</p>
+                    <p class="text-xs leading-relaxed text-[var(--on-night)]/85">
+                      {plat.statusNote[lang]}
+                    </p>
+                  </div>
+
+                  <div class="mt-5">
+                    <a
+                      href={asset.downloadUrl}
+                      class="inline-flex w-full items-center justify-center rounded-full bg-[var(--brand-btn)] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                    >
+                      {btnLabel}
+                    </a>
+                    <p class="mt-2 text-center text-xs text-[var(--night-muted)]">
+                      {asset.available
+                        ? `v${release.version}${asset.sizeLabel ? ` · ${asset.sizeLabel}` : ''}`
+                        : c.download.allReleases}
+                    </p>
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          {
+            PLATFORMS.filter((p) => p.id === 'macos' || p.id === 'linux').map((plat) => (
+              <div class="rounded-[16px] border border-[var(--night-line)] bg-[#0b0b0c]/60 p-5">
+                <h3 class="text-sm font-bold">
+                  {c.download.pathsTitlePrefix}: {plat.name}
+                </h3>
+                {plat.firstRunSteps && (
+                  <ol class="mt-2.5 list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-[var(--night-muted)]">
+                    {plat.firstRunSteps[lang].map((step) => (
+                      <li>{step}</li>
+                    ))}
+                  </ol>
+                )}
+                <ul class="mt-3 space-y-1.5 font-mono text-[11px] break-all text-[var(--on-night)]/85">
+                  {plat.widevinePaths[lang].map((pathItem) => (
+                    <li>{pathItem}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-[var(--night-muted)]">
+          <a
+            href={release.releaseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline hover:text-[var(--on-night)]"
+          >
+            {c.download.allReleases}
+          </a>
+          <span>·</span>
+          <span>{c.download.shaNote}</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- 11. Footer -->
+    <footer class="max-w-page mt-6 px-2 py-6 text-xs text-[var(--muted)]">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <span>{c.footer.author}</span>
+          <span>·</span>
+          <a href="https://decka.madiseit.com" class="underline hover:text-[var(--ink)]">
+            {c.footer.otherProjects}
+          </a>
+          <span>·</span>
+          <span>{c.footer.license}</span>
+        </div>
+        <a href={`/${lang}/privacy/`} class="underline hover:text-[var(--ink)]">
+          {c.footer.privacy}
+        </a>
+      </div>
+      <p class="mt-3 leading-relaxed">
+        <strong>{c.footer.legalLabel}</strong> {c.footer.legal}
+      </p>
+    </footer>
+  </div>
+
+  <script is:inline define:vars={{ heroPayload }}>
+    (function () {
+      // Theme toggle
+      var themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+          var next = cur === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('drmfixer-site-theme', next);
+          } catch (e) {}
+        });
+      }
+
+      // Client OS detection for Hero highlight & Download card emphasis
+      var platRaw = '';
+      try {
+        platRaw =
+          (navigator.userAgentData && navigator.userAgentData.platform) ||
+          navigator.platform ||
+          navigator.userAgent ||
+          '';
+      } catch (e) {
+        platRaw = navigator.userAgent || '';
+      }
+      var lower = String(platRaw).toLowerCase();
+      var os = 'windows';
+      if (lower.indexOf('mac') !== -1 || lower.indexOf('darwin') !== -1) {
+        os = 'macos';
+      } else if (lower.indexOf('linux') !== -1 || lower.indexOf('x11') !== -1) {
+        os = 'linux';
+      }
+
+      var info = heroPayload[os] || heroPayload.windows;
+      var cta = document.getElementById('hero-cta');
+      var meta = document.getElementById('hero-meta');
+      if (cta && info) {
+        cta.textContent = info.cta;
+        cta.setAttribute('href', info.url);
+      }
+      if (meta && info) {
+        meta.textContent = info.meta;
+      }
+
+      var activeCard = document.querySelector('[data-platform-card="' + os + '"]');
+      if (activeCard) {
+        activeCard.style.borderColor = 'var(--brand)';
+      }
+    })();
+  </script>
+</BaseLayout>

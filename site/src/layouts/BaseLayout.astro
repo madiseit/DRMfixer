@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  lang: 'ru' | 'en';
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown>[];
+  includeHreflang?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  canonicalPath,
+  ogTitle = title,
+  ogDescription = description,
+  ogImage = lang === 'ru' ? '/og-ru.png' : '/og-en.png',
+  jsonLd = [],
+  includeHreflang = true,
+} = Astro.props;
+
+const baseUrl = 'https://drmfixer.madiseit.com';
+const canonicalUrl = `${baseUrl}${canonicalPath}`;
+const ruPath = canonicalPath.startsWith('/en/') ? canonicalPath.replace('/en/', '/ru/') : '/ru/';
+const enPath = canonicalPath.startsWith('/ru/') ? canonicalPath.replace('/ru/', '/en/') : '/en/';
+const ogLocale = lang === 'ru' ? 'ru_RU' : 'en_US';
+const ogAltLocale = lang === 'ru' ? 'en_US' : 'ru_RU';
+const fontSubset = lang === 'ru' ? 'cyrillic' : 'latin';
+---
+
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    {
+      includeHreflang && (
+        <>
+          <link rel="alternate" hreflang="ru" href={`${baseUrl}${ruPath}`} />
+          <link rel="alternate" hreflang="en" href={`${baseUrl}${enPath}`} />
+          <link rel="alternate" hreflang="x-default" href={`${baseUrl}${enPath}`} />
+        </>
+      )
+    }
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={`/fonts/inter-${fontSubset}-400-normal.woff2`}
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={`/fonts/inter-${fontSubset}-700-normal.woff2`}
+      crossorigin
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DRMfixer" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogAltLocale} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${baseUrl}${ogImage}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={`${baseUrl}${ogImage}`} />
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('drmfixer-site-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    {
+      jsonLd.map((item) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />
+      ))
+    }
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

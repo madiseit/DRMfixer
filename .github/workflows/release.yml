@@ -89,9 +89,9 @@ jobs:
     strategy:
       matrix:
         include:
-          - runner: macos-15
+          - runner: macos-14
             label: arm64
-          - runner: macos-15-intel
+          - runner: macos-13
             label: x64
     runs-on: ${{ matrix.runner }}
     steps:

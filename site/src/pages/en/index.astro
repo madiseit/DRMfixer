@@ -1,0 +1,8 @@
+---
+import LandingPage from '../../components/LandingPage.astro';
+import { getLatestRelease } from '../../data/releases';
+
+const release = await getLatestRelease();
+---
+
+<LandingPage lang="en" release={release} />

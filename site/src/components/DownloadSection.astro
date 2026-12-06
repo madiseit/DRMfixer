@@ -1,0 +1,95 @@
+---
+import { PLATFORMS } from '../data/platforms';
+import type { ReleaseSummary } from '../data/releases';
+
+interface Props {
+  lang: 'ru' | 'en';
+  release: ReleaseSummary;
+}
+
+const { lang, release } = Astro.props;
+const isRu = lang === 'ru';
+---
+
+<section id="download" class="mt-8 space-y-6">
+  <h2 class="text-2xl font-bold">
+    {isRu ? 'Скачать DRMfixer' : 'Download DRMfixer'}
+  </h2>
+  <p class="text-sm opacity-80">
+    {
+      isRu
+        ? 'Версия для Windows готова. Сборки для macOS и Linux находятся в бета-статусе.'
+        : 'Windows is ready. macOS and Linux builds are currently in beta.'
+    }
+  </p>
+
+  <div class="grid gap-4 md:grid-cols-3">
+    {
+      PLATFORMS.map((plat) => {
+        const asset = release.assets[plat.id];
+        const btnLabel = asset.available
+          ? plat.heroCta[lang]
+          : isRu
+            ? `Скоро · ${plat.name}`
+            : `Coming soon · ${plat.name}`;
+        return (
+          <article
+            data-platform-card={plat.id}
+            class="flex flex-col justify-between rounded-[20px] border border-black/10 p-5"
+          >
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-lg font-bold">{plat.name}</h3>
+                <span class="rounded-full bg-black/5 px-2.5 py-0.5 text-xs font-medium">
+                  {plat.badge[lang]}
+                </span>
+              </div>
+              <p class="text-xs opacity-75">{plat.packageKind[lang]}</p>
+              <p class="text-xs opacity-75">{plat.requirements[lang]}</p>
+              <p class="text-xs opacity-85">{plat.statusNote[lang]}</p>
+            </div>
+            <div class="mt-4">
+              <a
+                href={asset.downloadUrl}
+                class="inline-flex rounded-full bg-[#007AFF] px-4 py-2 text-sm font-semibold text-white"
+              >
+                {btnLabel}
+              </a>
+              <p class="mt-2 text-xs opacity-70">
+                {asset.available
+                  ? `v${release.version}${asset.sizeLabel ? ` · ${asset.sizeLabel}` : ''}`
+                  : isRu
+                    ? 'Релизы на GitHub'
+                    : 'GitHub Releases'}
+              </p>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    {
+      PLATFORMS.filter((p) => p.id === 'macos' || p.id === 'linux').map((plat) => (
+        <div class="rounded-[20px] border border-black/10 p-5">
+          <h3 class="text-base font-bold">
+            {isRu ? `Где лежит Widevine и как запустить на ${plat.name}` : `Widevine paths & first run on ${plat.name}`}
+          </h3>
+          {plat.firstRunSteps && (
+            <ol class="mt-2 list-decimal space-y-1 pl-4 text-xs opacity-85">
+              {plat.firstRunSteps[lang].map((step) => (
+                <li>{step}</li>
+              ))}
+            </ol>
+          )}
+          <ul class="mt-3 space-y-1 font-mono text-xs opacity-75">
+            {plat.widevinePaths[lang].map((p) => (
+              <li>{p}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
