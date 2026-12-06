@@ -1,0 +1,583 @@
+[
+  {
+    "id": "chrome",
+    "name": "Google Chrome",
+    "engine": "chromium",
+    "roleHint": "donor",
+    "versionDirLayout": "application",
+    "processNames": [
+      "chrome.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%PROGRAMFILES%\\Google\\Chrome\\Application",
+        "%PROGRAMFILES(X86)%\\Google\\Chrome\\Application",
+        "%LOCALAPPDATA%\\Google\\Chrome\\Application"
+      ],
+      "exe": "chrome.exe",
+      "userDataDirs": [
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data"
+      ]
+    },
+    "macos": {
+      "apps": [
+        "/Applications/Google Chrome.app",
+        "~/Applications/Google Chrome.app"
+      ],
+      "exe": "Google Chrome",
+      "framework": "Google Chrome Framework",
+      "userDataDirs": [
+        "~/Library/Application Support/Google/Chrome"
+      ]
+    },
+    "linux": {
+      "installDirs": [
+        "/opt/google/chrome"
+      ],
+      "exe": "chrome",
+      "userDataDirs": [
+        "~/.config/google-chrome"
+      ]
+    }
+  },
+  {
+    "id": "chrome-beta",
+    "name": "Google Chrome Beta",
+    "engine": "chromium",
+    "roleHint": "donor",
+    "versionDirLayout": "application",
+    "processNames": [
+      "chrome.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%PROGRAMFILES%\\Google\\Chrome Beta\\Application",
+        "%PROGRAMFILES(X86)%\\Google\\Chrome Beta\\Application",
+        "%LOCALAPPDATA%\\Google\\Chrome Beta\\Application"
+      ],
+      "exe": "chrome.exe",
+      "userDataDirs": [
+        "%LOCALAPPDATA%\\Google\\Chrome Beta\\User Data"
+      ]
+    },
+    "macos": {
+      "apps": [
+        "/Applications/Google Chrome Beta.app",
+        "~/Applications/Google Chrome Beta.app"
+      ],
+      "exe": "Google Chrome Beta",
+      "framework": "Google Chrome Framework",
+      "userDataDirs": [
+        "~/Library/Application Support/Google/Chrome Beta"
+      ]
+    },
+    "linux": {
+      "installDirs": [
+        "/opt/google/chrome-beta"
+      ],
+      "exe": "chrome",
+      "userDataDirs": [
+        "~/.config/google-chrome-beta"
+      ]
+    }
+  },
+  {
+    "id": "chrome-dev",
+    "name": "Google Chrome Dev",
+    "engine": "chromium",
+    "roleHint": "donor",
+    "versionDirLayout": "application",
+    "processNames": [
+      "chrome.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%PROGRAMFILES%\\Google\\Chrome Dev\\Application",
+        "%PROGRAMFILES(X86)%\\Google\\Chrome Dev\\Application",
+        "%LOCALAPPDATA%\\Google\\Chrome Dev\\Application"
+      ],
+      "exe": "chrome.exe",
+      "userDataDirs": [
+        "%LOCALAPPDATA%\\Google\\Chrome Dev\\User Data"
+      ]
+    },
+    "macos": {
+      "apps": [
+        "/Applications/Google Chrome Dev.app",
+        "~/Applications/Google Chrome Dev.app"
+      ],
+      "exe": "Google Chrome Dev",
+      "framework": "Google Chrome Framework",
+      "userDataDirs": [
+        "~/Library/Application Support/Google/Chrome Dev"
+      ]
+    },
+    "linux": {
+      "installDirs": [
+        "/opt/google/chrome-unstable"
+      ],
+      "exe": "chrome",
+      "userDataDirs": [
+        "~/.config/google-chrome-unstable"
+      ]
+    }
+  },
+  {
+    "id": "chrome-canary",
+    "name": "Google Chrome Canary",
+    "engine": "chromium",
+    "roleHint": "donor",
+    "versionDirLayout": "application",
+    "processNames": [
+      "chrome.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%LOCALAPPDATA%\\Google\\Chrome SxS\\Application"
+      ],
+      "exe": "chrome.exe",
+      "userDataDirs": [
+        "%LOCALAPPDATA%\\Google\\Chrome SxS\\User Data"
+      ]
+    },
+    "macos": {
+      "apps": [
+        "/Applications/Google Chrome Canary.app",
+        "~/Applications/Google Chrome Canary.app"
+      ],
+      "exe": "Google Chrome Canary",
+      "framework": "Google Chrome Framework",
+      "userDataDirs": [
+        "~/Library/Application Support/Google/Chrome Canary"
+      ]
+    }
+  },
+  {
+    "id": "edge",
+    "name": "Microsoft Edge",
+    "engine": "chromium",
+    "roleHint": "donor",
+    "versionDirLayout": "application",
+    "processNames": [
+      "msedge.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%PROGRAMFILES(X86)%\\Microsoft\\Edge\\Application",
+        "%PROGRAMFILES%\\Microsoft\\Edge\\Application",
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\Application"
+      ],
+      "exe": "msedge.exe",
+      "userDataDirs": [
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data"
+      ]
+    },
+    "macos": {
+      "apps": [
+        "/Applications/Microsoft Edge.app",
+        "~/Applications/Microsoft Edge.app"
+      ],
+      "exe": "Microsoft Edge",
+      "framework": "Microsoft Edge Framework",
+      "userDataDirs": [
+        "~/Library/Application Support/Microsoft Edge"
+      ]
+    },
+    "linux": {
+      "installDirs": [
+        "/opt/microsoft/msedge"
+      ],
+      "exe": "msedge",
+      "userDataDirs": [
+        "~/.config/microsoft-edge"
+      ]
+    }
+  },
+  {
+    "id": "brave",
+    "name": "Brave",
+    "engine": "chromium",
+    "roleHint": "donor",
+    "versionDirLayout": "application",
+    "processNames": [
+      "brave.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%PROGRAMFILES%\\BraveSoftware\\Brave-Browser\\Application",
+        "%PROGRAMFILES(X86)%\\BraveSoftware\\Brave-Browser\\Application",
+        "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\Application"
+      ],
+      "exe": "brave.exe",
+      "userDataDirs": [
+        "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data"
+      ]
+    },
+    "macos": {
+      "apps": [
+        "/Applications/Brave Browser.app",
+        "~/Applications/Brave Browser.app"
+      ],
+      "exe": "Brave Browser",
+      "framework": "Brave Browser Framework",
+      "userDataDirs": [
+        "~/Library/Application Support/BraveSoftware/Brave-Browser"
+      ]
+    },
+    "linux": {
+      "installDirs": [
+        "/opt/brave.com/brave",
+        "/opt/brave-bin"
+      ],
+      "exe": "brave",
+      "userDataDirs": [
+        "~/.config/BraveSoftware/Brave-Browser"
+      ]
+    }
+  },
+  {
+    "id": "vivaldi",
+    "name": "Vivaldi",
+    "engine": "chromium",
+    "roleHint": "donor",
+    "versionDirLayout": "application",
+    "processNames": [
+      "vivaldi.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%LOCALAPPDATA%\\Vivaldi\\Application",
+        "%PROGRAMFILES%\\Vivaldi\\Application",
+        "%PROGRAMFILES(X86)%\\Vivaldi\\Application"
+      ],
+      "exe": "vivaldi.exe",
+      "userDataDirs": [
+        "%LOCALAPPDATA%\\Vivaldi\\User Data"
+      ]
+    },
+    "macos": {
+      "apps": [
+        "/Applications/Vivaldi.app",
+        "~/Applications/Vivaldi.app"
+      ],
+      "exe": "Vivaldi",
+      "framework": "Vivaldi Framework",
+      "userDataDirs": [
+        "~/Library/Application Support/Vivaldi"
+      ]
+    },
+    "linux": {
+      "installDirs": [
+        "/opt/vivaldi"
+      ],
+      "exe": "vivaldi-bin",
+      "userDataDirs": [
+        "~/.config/vivaldi"
+      ]
+    }
+  },
+  {
+    "id": "opera",
+    "name": "Opera",
+    "engine": "chromium",
+    "roleHint": "donor",
+    "versionDirLayout": "root",
+    "processNames": [
+      "opera.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%LOCALAPPDATA%\\Programs\\Opera",
+        "%PROGRAMFILES%\\Opera",
+        "%PROGRAMFILES(X86)%\\Opera"
+      ],
+      "exe": "opera.exe",
+      "userDataDirs": [
+        "%APPDATA%\\Opera Software\\Opera Stable"
+      ]
+    },
+    "macos": {
+      "apps": [
+        "/Applications/Opera.app",
+        "~/Applications/Opera.app"
+      ],
+      "exe": "Opera",
+      "framework": "Opera Framework",
+      "userDataDirs": [
+        "~/Library/Application Support/com.operasoftware.Opera"
+      ]
+    },
+    "linux": {
+      "installDirs": [
+        "/usr/lib/x86_64-linux-gnu/opera",
+        "/usr/lib/opera"
+      ],
+      "exe": "opera",
+      "userDataDirs": [
+        "~/.config/opera"
+      ]
+    }
+  },
+  {
+    "id": "yandex",
+    "name": "Yandex Browser",
+    "engine": "chromium",
+    "roleHint": "donor",
+    "versionDirLayout": "application",
+    "processNames": [
+      "browser.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%LOCALAPPDATA%\\Yandex\\YandexBrowser\\Application",
+        "%PROGRAMFILES%\\Yandex\\YandexBrowser\\Application",
+        "%PROGRAMFILES(X86)%\\Yandex\\YandexBrowser\\Application"
+      ],
+      "exe": "browser.exe",
+      "userDataDirs": [
+        "%LOCALAPPDATA%\\Yandex\\YandexBrowser\\User Data"
+      ]
+    },
+    "macos": {
+      "apps": [
+        "/Applications/Yandex.app",
+        "~/Applications/Yandex.app"
+      ],
+      "exe": "Yandex",
+      "framework": "Yandex Framework",
+      "userDataDirs": [
+        "~/Library/Application Support/Yandex/YandexBrowser"
+      ]
+    },
+    "linux": {
+      "installDirs": [
+        "/opt/yandex/browser"
+      ],
+      "exe": "yandex_browser",
+      "userDataDirs": [
+        "~/.config/yandex-browser"
+      ]
+    }
+  },
+  {
+    "id": "helium",
+    "name": "Helium",
+    "engine": "chromium",
+    "roleHint": "target",
+    "versionDirLayout": "application",
+    "processNames": [
+      "chrome.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%LOCALAPPDATA%\\imput\\Helium\\Application",
+        "%PROGRAMFILES%\\imput\\Helium\\Application"
+      ],
+      "exe": "chrome.exe",
+      "userDataDirs": [
+        "%LOCALAPPDATA%\\imput\\Helium\\User Data"
+      ]
+    },
+    "macos": {
+      "apps": [
+        "/Applications/Helium.app",
+        "~/Applications/Helium.app"
+      ],
+      "exe": "Helium",
+      "framework": "Helium Framework",
+      "userDataDirs": [
+        "~/Library/Application Support/net.imput.helium"
+      ]
+    },
+    "linux": {
+      "installDirs": [
+        "/opt/helium",
+        "/opt/Helium"
+      ],
+      "exe": "chrome",
+      "userDataDirs": [
+        "~/.config/net.imput.helium",
+        "~/.config/helium"
+      ]
+    }
+  },
+  {
+    "id": "ungoogled-chromium",
+    "name": "ungoogled-chromium",
+    "engine": "chromium",
+    "roleHint": "target",
+    "versionDirLayout": "application",
+    "processNames": [
+      "chrome.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%LOCALAPPDATA%\\ungoogled-chromium\\Application",
+        "%PROGRAMFILES%\\ungoogled-chromium\\Application",
+        "%LOCALAPPDATA%\\Chromium\\Application"
+      ],
+      "exe": "chrome.exe",
+      "userDataDirs": [
+        "%LOCALAPPDATA%\\ungoogled-chromium\\User Data",
+        "%LOCALAPPDATA%\\Chromium\\User Data"
+      ]
+    },
+    "linux": {
+      "installDirs": [
+        "/usr/lib/ungoogled-chromium",
+        "/opt/ungoogled-chromium"
+      ],
+      "exe": "chromium",
+      "userDataDirs": [
+        "~/.config/chromium",
+        "~/.config/ungoogled-chromium"
+      ]
+    }
+  },
+  {
+    "id": "thorium",
+    "name": "Thorium",
+    "engine": "chromium",
+    "roleHint": "target",
+    "versionDirLayout": "application",
+    "processNames": [
+      "thorium.exe",
+      "chrome.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%LOCALAPPDATA%\\Thorium\\Application",
+        "%PROGRAMFILES%\\Thorium\\Application"
+      ],
+      "exe": "thorium.exe",
+      "userDataDirs": [
+        "%LOCALAPPDATA%\\Thorium\\User Data"
+      ]
+    },
+    "macos": {
+      "apps": [
+        "/Applications/Thorium.app",
+        "~/Applications/Thorium.app"
+      ],
+      "exe": "Thorium",
+      "framework": "Thorium Framework",
+      "userDataDirs": [
+        "~/Library/Application Support/Thorium"
+      ]
+    },
+    "linux": {
+      "installDirs": [
+        "/opt/chromium.org/thorium"
+      ],
+      "exe": "thorium",
+      "userDataDirs": [
+        "~/.config/thorium"
+      ]
+    }
+  },
+  {
+    "id": "supermium",
+    "name": "Supermium",
+    "engine": "chromium",
+    "roleHint": "target",
+    "versionDirLayout": "application",
+    "processNames": [
+      "chrome.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%PROGRAMFILES%\\Supermium\\Application",
+        "%LOCALAPPDATA%\\Supermium\\Application",
+        "%PROGRAMFILES(X86)%\\Supermium\\Application"
+      ],
+      "exe": "chrome.exe",
+      "userDataDirs": [
+        "%LOCALAPPDATA%\\Supermium\\User Data"
+      ]
+    }
+  },
+  {
+    "id": "cromite",
+    "name": "Cromite",
+    "engine": "chromium",
+    "roleHint": "target",
+    "versionDirLayout": "application",
+    "processNames": [
+      "chrome.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%LOCALAPPDATA%\\Cromite\\Application",
+        "%PROGRAMFILES%\\Cromite\\Application",
+        "%LOCALAPPDATA%\\Programs\\Cromite"
+      ],
+      "exe": "chrome.exe",
+      "userDataDirs": [
+        "%LOCALAPPDATA%\\Cromite\\User Data",
+        "%LOCALAPPDATA%\\Chromium\\User Data"
+      ]
+    }
+  },
+  {
+    "id": "chromium",
+    "name": "Chromium",
+    "engine": "chromium",
+    "roleHint": "target",
+    "versionDirLayout": "application",
+    "processNames": [
+      "chrome.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%LOCALAPPDATA%\\Chromium\\Application",
+        "%PROGRAMFILES%\\Chromium\\Application"
+      ],
+      "exe": "chrome.exe",
+      "userDataDirs": [
+        "%LOCALAPPDATA%\\Chromium\\User Data"
+      ]
+    },
+    "macos": {
+      "apps": [
+        "/Applications/Chromium.app",
+        "~/Applications/Chromium.app"
+      ],
+      "exe": "Chromium",
+      "framework": "Chromium Framework",
+      "userDataDirs": [
+        "~/Library/Application Support/Chromium"
+      ]
+    },
+    "linux": {
+      "installDirs": [
+        "/usr/lib/chromium",
+        "/usr/lib/chromium-browser",
+        "/usr/lib64/chromium-browser"
+      ],
+      "exe": "chromium",
+      "userDataDirs": [
+        "~/.config/chromium"
+      ]
+    }
+  },
+  {
+    "id": "webview2",
+    "name": "системный компонент Windows",
+    "engine": "chromium",
+    "roleHint": "donor",
+    "versionDirLayout": "application",
+    "processNames": [
+      "msedgewebview2.exe"
+    ],
+    "windows": {
+      "installDirs": [
+        "%PROGRAMFILES(X86)%\\Microsoft\\EdgeWebView\\Application",
+        "%PROGRAMFILES%\\Microsoft\\EdgeWebView\\Application"
+      ],
+      "exe": "msedgewebview2.exe",
+      "userDataDirs": [
+        "%LOCALAPPDATA%\\Microsoft\\EdgeWebView\\User Data"
+      ]
+    }
+  }
+]

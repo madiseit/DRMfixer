@@ -1,0 +1,176 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "DRMfixer",
+  "mainBinaryName": "DRMfixer",
+  "version": "0.2.0",
+  "identifier": "com.drmfixer.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "DRMfixer",
+        "width": 480,
+        "height": 480,
+        "minWidth": 420,
+        "minHeight": 420,
+        "maxWidth": 560,
+        "decorations": false,
+        "visible": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: asset: http://asset.localhost; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "plugins": {
+    "cli": {
+      "description": "DRMfixer CLI",
+      "args": [
+        {
+          "name": "headless",
+          "takesValue": false,
+          "description": "Run without GUI"
+        }
+      ],
+      "subcommands": {
+        "scan": {
+          "description": "Scan browsers and CDM sources"
+        },
+        "status": {
+          "description": "Show DRM status",
+          "args": [
+            {
+              "name": "json",
+              "takesValue": false,
+              "description": "Output JSON"
+            }
+          ]
+        },
+        "bind": {
+          "description": "Enable DRM for a target browser",
+          "args": [
+            {
+              "name": "target",
+              "index": 1,
+              "takesValue": true,
+              "required": true
+            },
+            {
+              "name": "donor",
+              "takesValue": true
+            },
+            {
+              "name": "strategy",
+              "takesValue": true
+            }
+          ]
+        },
+        "unbind": {
+          "description": "Disable DRM for a target browser or all browsers",
+          "args": [
+            {
+              "name": "target",
+              "index": 1,
+              "takesValue": true,
+              "required": false
+            },
+            {
+              "name": "all",
+              "takesValue": false
+            },
+            {
+              "name": "purge",
+              "takesValue": false
+            }
+          ]
+        },
+        "repair": {
+          "description": "Repair configured browsers",
+          "args": [
+            {
+              "name": "all",
+              "takesValue": false
+            },
+            {
+              "name": "quiet",
+              "takesValue": false
+            }
+          ]
+        },
+        "apply": {
+          "description": "Apply CDM installation to a target (used with elevation)",
+          "args": [
+            {
+              "name": "target",
+              "index": 1,
+              "takesValue": true,
+              "required": true
+            },
+            {
+              "name": "donor",
+              "takesValue": true
+            },
+            {
+              "name": "strategy",
+              "takesValue": true
+            }
+          ]
+        },
+        "test": {
+          "description": "Run EME verification test for a target browser",
+          "args": [
+            {
+              "name": "target",
+              "index": 1,
+              "takesValue": true,
+              "required": true
+            }
+          ]
+        },
+        "schedule": {
+          "description": "Manage background schedule",
+          "args": [
+            {
+              "name": "action",
+              "index": 1,
+              "takesValue": true,
+              "required": true
+            }
+          ]
+        },
+        "self": {
+          "description": "Copy this exe to the app folder and set up background repair (install), or remove everything (uninstall)",
+          "args": [
+            {
+              "name": "action",
+              "index": 1,
+              "takesValue": true,
+              "required": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "dmg",
+      "appimage"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

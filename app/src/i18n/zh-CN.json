@@ -1,0 +1,180 @@
+{
+  "app": {
+    "name": "DRMfixer",
+    "gallery": "图库",
+    "home": "主页"
+  },
+  "window": {
+    "minimize": "最小化",
+    "close": "关闭"
+  },
+  "home": {
+    "title": "受保护的视频",
+    "lead": "如果电影或音乐无法在浏览器中播放，请开启此选项。",
+    "builtIn": "无需 DRMfixer 即可使用：{browsers}。",
+    "loadingLabel": "正在扫描浏览器",
+    "stillSearching": "仍在查找浏览器…"
+  },
+  "rowStatus": {
+    "ok": "正常",
+    "needsRestart": "重启浏览器",
+    "off": "关闭",
+    "native": "已内置 DRM",
+    "working": "正在启用…",
+    "fixing": "正在修复…",
+    "failed": "无法启用"
+  },
+  "rowDetails": {
+    "source": "来源",
+    "version": "版本",
+    "updates": "浏览器更新",
+    "updatesValue": "登录时和每周检查",
+    "restart": "重启 {browser}",
+    "verify": "验证",
+    "verifying": "正在验证…",
+    "retry": "重试",
+    "toggleLabel": "{browser} 的详细信息",
+    "switchLabel": "{browser} 中的受保护视频"
+  },
+  "sourceNote": {
+    "from": "保护组件来自已安装的 {browser}。不会下载任何内容。"
+  },
+  "footer": {
+    "howItWorks": "工作原理",
+    "settings": "设置"
+  },
+  "limits": {
+    "title": "可播放的内容",
+    "subtitle": "使用本地软件级保护，不绕过限制，也不连接外部服务器。",
+    "worksLabel": "通常可用",
+    "worksList": "YouTube、Spotify、Crunchyroll、Deezer",
+    "limitedLabel": "可能无法使用",
+    "limitedList": "Netflix、Prime Video、Disney+"
+  },
+  "help": {
+    "title": "工作原理",
+    "problemTitle": "视频无法播放，但在 Chrome 中可以播放？",
+    "problemP1": "电影、剧集、音乐和直播通常受到防复制保护。这种保护称为 **DRM**。要播放此类视频，浏览器需要一个名为 **Widevine** 的特殊组件。",
+    "problemP2": "Chrome 和 Edge 已内置该组件。许多其他基于 Chromium 的浏览器（Helium、Thorium、ungoogled-chromium 等）则没有。因此你会看到黑屏，或收到“未启用受保护内容播放”或“需要 Widevine”之类的提示。",
+    "whatTitle": "DRMfixer 的作用",
+    "whatBody": "它会从 Chrome、Edge 或电脑上已安装的其他浏览器复制 Widevine，并将其连接到无法播放视频的浏览器。不会从互联网下载任何内容。打开开关，重启浏览器，即可播放视频。",
+    "keepTitle": "让它持续正常运行。",
+    "keepBody": "浏览器会更新，已连接的组件可能会消失或过时。DRMfixer 会在登录时和每周检查一次，并在需要时自动修复。你无需进行任何操作。",
+    "worksTitle": "可播放的内容",
+    "worksOkLabel": "通常可用",
+    "worksOkList": "YouTube（电影和受保护内容）、Spotify 网页播放器、Crunchyroll、Deezer 及许多其他服务。",
+    "worksLimitedLabel": "可能无法使用，或仅支持低画质",
+    "worksLimitedList": "Netflix、Prime Video、Disney+ 等服务需要经过认证的浏览器，而我们提供的是软件级保护（L3）。此限制无法绕过，我们也不会尝试绕过。",
+    "faqTitle": "常见问题",
+    "faq": {
+      "q1": "安全吗？",
+      "a1": "我们只复制由 Google 签名的组件，并且每次都会验证签名。缺少签名或签名无效的组件会被拒绝。",
+      "q2": "这是在绕过 DRM 吗？",
+      "a2": "不是。我们不会移除 DRM，也不会获取密钥。我们只是将 Chrome 使用的同一组件连接到你的浏览器。",
+      "q3": "我需要保留 Chrome 吗？",
+      "a3": "不需要。我们会保留自己的副本，因此即使移除了 Chrome，也可以进行修复。如果电脑上既没有 Chrome，也没有 Edge，应用会告诉你需要安装什么。",
+      "q4": "我的数据会怎样？",
+      "a4": "不会向任何地方发送数据。应用只在你的电脑上运行。"
+    }
+  },
+  "about": {
+    "title": "关于",
+    "version": "版本 {version}",
+    "tagline": "在任何浏览器中播放受保护的视频。",
+    "author": "madiseit · madiseit.com",
+    "legal": "Widevine 是 Google LLC 的商标。Chrome、Edge 和其他名称均归其所有者所有。DRMfixer 是一个独立项目，与 Google 或其他提及的公司无关联，也未获得其认可。"
+  },
+  "settings": {
+    "title": "设置",
+    "watchBg": "在后台监控",
+    "watchBgHint": "在浏览器更新后恢复保护",
+    "addManual": "手动添加浏览器…",
+    "addManualPrompt": "输入浏览器 .exe 文件的路径：",
+    "exeFilterName": "浏览器 (.exe)",
+    "theme": "主题",
+    "themeSystem": "跟随系统",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "language": "语言",
+    "languageSystem": "跟随系统",
+    "about": "关于",
+    "aboutMeta": "madiseit · madiseit.com · MIT",
+    "uninstall": "卸载 DRMfixer"
+  },
+  "empty": {
+    "noDonorsTitle": "需要 Chrome 或 Edge",
+    "noDonorsBody": "之后可以将其移除。我们会保留本地副本。",
+    "noDonorsAction": "打开 Chrome 页面",
+    "noTargetsTitle": "所有浏览器都已支持播放受保护的视频",
+    "noTargetsBody": "播放受保护的电影和音乐需要 DRM。如果视频无法在其他浏览器中播放，请手动添加该浏览器。",
+    "noTargetsAction": "手动添加浏览器",
+    "loadFailedTitle": "无法扫描浏览器",
+    "loadFailedAction": "重试",
+    "loadFailedDetails": "详细信息"
+  },
+  "elevationDialog": {
+    "title": "需要管理员权限",
+    "body": "DRMfixer 需要写入程序文件夹的权限，才能在 {browser} 中启用保护。",
+    "cancel": "取消",
+    "confirm": "继续"
+  },
+  "closeDialog": {
+    "title": "关闭浏览器？",
+    "body": "要关闭受保护视频，需要先关闭 {browser}。未保存的数据可能会丢失。",
+    "cancel": "取消",
+    "confirm": "关闭并停用"
+  },
+  "adoptedDialog": {
+    "title": "已手动为 {browser} 添加保护。要移除吗？",
+    "body": "此浏览器中的保护文件副本将被移除。",
+    "cancel": "取消",
+    "confirm": "移除"
+  },
+  "error": {
+    "needs-elevation": "需要管理员权限才能写入浏览器文件夹。",
+    "no-donor": "未找到有效的保护来源。请安装 Chrome 或 Edge。",
+    "target-running": "请先关闭浏览器，再更新保护并重试。",
+    "corrupt": "保护文件已损坏。",
+    "missing": "缺少保护文件。",
+    "target-gone": "找不到浏览器文件夹。",
+    "donor-gone": "找不到保护来源。",
+    "rollback": "验证失败，已回滚更改。",
+    "not-found": "找不到所选浏览器。",
+    "not-implemented": "接入 EME 检查后即可验证播放情况。",
+    "load-failed": "扫描已安装的浏览器失败。",
+    "unknown": "操作失败，请重试。"
+  },
+  "toast": {
+    "verified": "正常",
+    "checkOk": "正常",
+    "checkFailed": "无法播放，正在尝试其他版本",
+    "checkUnavailable": "暂时无法验证播放情况",
+    "restarted": "已重启 {browser}",
+    "retried": "正在为 {browser} 重试保护设置…",
+    "addedManual": "已将浏览器添加到列表",
+    "addedCustom": "已将浏览器添加到列表",
+    "addCustomFailed": "无法从该路径添加浏览器",
+    "uninstall": "卸载功能将在下一个任务中提供",
+    "actionFailed": "无法更新 {browser} 中的保护"
+  },
+  "gallery": {
+    "title": "图库",
+    "subtitle": "所有组件状态",
+    "sections": {
+      "rows": "BrowserRow 状态",
+      "sourceAndFooter": "SourceNote 和 FooterBar",
+      "empty": "EmptyState（两种变体）",
+      "overlays": "LimitsDialog 和 SettingsSheet"
+    },
+    "openLimits": "打开 LimitsDialog",
+    "openSettings": "打开 SettingsSheet"
+  },
+  "count": {
+    "browsers": {
+      "one": "{count} 个浏览器",
+      "few": "{count} 个浏览器",
+      "many": "{count} 个浏览器",
+      "other": "{count} 个浏览器"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "o) Chrome and Edge removed, only WebView2 -> installs from webview2",
+  "action": "check-source",
+  "files": {
+    "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\132.0.2957.115\\msedgewebview2.exe": "__PE_X64__",
+    "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\132.0.2957.115\\WidevineCdm\\manifest.json": "{\"name\":\"WidevineCdm\",\"version\":\"4.10.3112.1\",\"platforms\":[{\"os\":\"win\",\"arch\":\"x64\",\"sub_package_path\":\"_platform_specific/win_x64\"}]}",
+    "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\132.0.2957.115\\WidevineCdm\\_platform_specific\\win_x64\\widevinecdm.dll": "__PE_X64__",
+    "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\Application\\chrome.exe": "__PE_X64__",
+    "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\Application\\0.22.6.1\\chrome.dll": "__PE_X64__",
+    "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\User Data\\Local State": "{}"
+  },
+  "exec": {},
+  "binding": {
+    "targetId": "helium",
+    "strategy": "component",
+    "autoRepair": true
+  },
+  "expect": {
+    "before": { "kind": "missing" },
+    "after": { "kind": "ok", "cdmVersion": "4.10.3112.1" },
+    "changed": true,
+    "sourceName": "системный компонент Windows"
+  }
+}

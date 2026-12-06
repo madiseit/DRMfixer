@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  body { margin: 0; font: 12px -apple-system, "Segoe UI Variable Text", "Segoe UI", sans-serif; display: flex; }
+  .pane { flex: 1; padding: 32px; display: flex; flex-direction: column; gap: 28px; }
+  .light { background: #F5F5F7; color: #333; } .dark { background: #1C1C1E; color: #ddd; }
+  .row { display: flex; align-items: flex-end; gap: 22px; }
+  .row figure { margin: 0; text-align: center; } figcaption { margin-top: 6px; opacity: .6; }
+  .tray { display: flex; align-items: center; gap: 18px; height: 40px; padding: 0 14px; border-radius: 8px; }
+  .light .tray { background: #E5E5EA; } .dark .tray { background: #2C2C2E; }
+  .ti { position: relative; width: 16px; height: 16px; }
+  .ti svg { width: 16px; height: 16px; }
+  .ti i { position: absolute; right: -2px; bottom: -2px; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid; }
+  .light .ti i { border-color: #E5E5EA; } .dark .ti i { border-color: #2C2C2E; }
+  h3 { margin: 0; font-size: 12px; font-weight: 600; opacity: .7; }
+</style></head><body>
+<div class="pane light" id="l"></div><div class="pane dark" id="d"></div>
+<script>
+  const app = `<img src="app-icon.svg">`;
+  const tray = `<svg viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M16 3.2 L26 6.8 V15 C26 21.4 21.6 25.6 16 28 C10.4 25.6 6 21.4 6 15 V6.8 Z M13.6 11.2 V19.2 L20.2 15.2 Z"/></svg>`;
+  const html = `
+    <h3>Иконка приложения</h3>
+    <div class="row">${[128,64,48,32,24,16].map(s => `<figure><img src="app-icon.svg" width="${s}" height="${s}"><figcaption>${s}</figcaption></figure>`).join('')}</div>
+    <h3>Трей / строка меню (16 px)</h3>
+    <div class="tray">
+      <span class="ti">${tray}</span>
+      <span class="ti">${tray}<i style="background:#34C759"></i></span>
+      <span class="ti">${tray}<i style="background:#FF9500"></i></span>
+      <span class="ti">${tray}<i style="background:#FF3B30"></i></span>
+      <span style="opacity:.6">обычная · работает · перезапуск · ошибка</span>
+    </div>`;
+  l.innerHTML = html; d.innerHTML = html;
+</script>
+</body></html>

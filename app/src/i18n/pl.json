@@ -1,0 +1,180 @@
+{
+  "app": {
+    "name": "DRMfixer",
+    "gallery": "Galeria",
+    "home": "Ekran główny"
+  },
+  "window": {
+    "minimize": "Minimalizuj",
+    "close": "Zamknij"
+  },
+  "home": {
+    "title": "Chronione wideo",
+    "lead": "Włącz tę opcję, jeśli filmy lub muzyka nie odtwarzają się w przeglądarce.",
+    "builtIn": "Już działa bez DRMfixer: {browsers}.",
+    "loadingLabel": "Wyszukiwanie przeglądarek",
+    "stillSearching": "Nadal szukam przeglądarek…"
+  },
+  "rowStatus": {
+    "ok": "Działa",
+    "needsRestart": "Uruchom ponownie przeglądarkę",
+    "off": "Wyłączone",
+    "native": "DRM już wbudowany",
+    "working": "Włączanie…",
+    "fixing": "Naprawianie…",
+    "failed": "Nie udało się włączyć"
+  },
+  "rowDetails": {
+    "source": "Źródło",
+    "version": "Wersja",
+    "updates": "Aktualizacje przeglądarki",
+    "updatesValue": "sprawdzane przy logowaniu i co tydzień",
+    "restart": "Uruchom ponownie {browser}",
+    "verify": "Sprawdź",
+    "verifying": "Sprawdzanie…",
+    "retry": "Ponów",
+    "toggleLabel": "Szczegóły: {browser}",
+    "switchLabel": "Chronione wideo w przeglądarce {browser}"
+  },
+  "sourceNote": {
+    "from": "Ochrona pochodzi z przeglądarki {browser}, która jest już zainstalowana. Nic nie jest pobierane."
+  },
+  "footer": {
+    "howItWorks": "Jak to działa?",
+    "settings": "Ustawienia"
+  },
+  "limits": {
+    "title": "Co będzie działać",
+    "subtitle": "Korzysta z lokalnej ochrony programowej, bez obchodzenia zabezpieczeń i serwerów zewnętrznych.",
+    "worksLabel": "Zwykle działa",
+    "worksList": "YouTube, Spotify, Crunchyroll, Deezer",
+    "limitedLabel": "Może nie działać",
+    "limitedList": "Netflix, Prime Video, Disney+"
+  },
+  "help": {
+    "title": "Jak to działa?",
+    "problemTitle": "Wideo się nie odtwarza, ale działa w Chrome?",
+    "problemP1": "Filmy, seriale, muzyka i transmisje na żywo są często chronione przed kopiowaniem. Ta ochrona nazywa się **DRM**. Do odtwarzania takiego wideo przeglądarka potrzebuje specjalnego komponentu o nazwie **Widevine**.",
+    "problemP2": "Chrome i Edge mają go wbudowanego. Wiele innych przeglądarek opartych na Chromium (Helium, Thorium, ungoogled-chromium i podobne) go nie ma. Wtedy pojawia się czarny ekran lub komunikat, taki jak „Odtwarzanie chronionych treści nie jest włączone” albo „Wymagany jest Widevine”.",
+    "whatTitle": "Co robi DRMfixer",
+    "whatBody": "Kopiuje Widevine z Chrome, Edge lub innej przeglądarki zainstalowanej na komputerze i podłącza go do przeglądarki, w której wideo się nie odtwarza. Nic nie jest pobierane z internetu. Włącz przełącznik, uruchom ponownie przeglądarkę i odtwórz wideo.",
+    "keepTitle": "Żeby wszystko działało.",
+    "keepBody": "Przeglądarki są aktualizowane, a podłączony komponent może zniknąć lub się zestarzeć. DRMfixer sprawdza go przy logowaniu i raz w tygodniu, a w razie potrzeby po cichu naprawia. Nie musisz nic robić.",
+    "worksTitle": "Co będzie działać",
+    "worksOkLabel": "Zwykle działa",
+    "worksOkList": "YouTube (filmy i chronione treści), odtwarzacz Spotify w przeglądarce, Crunchyroll, Deezer i wiele innych usług.",
+    "worksLimitedLabel": "Może nie działać lub być dostępne tylko w niskiej jakości",
+    "worksLimitedList": "Netflix, Prime Video, Disney+ i podobne usługi. Wymagają certyfikowanej przeglądarki, a my zapewniamy ochronę na poziomie oprogramowania (L3). Tego nie da się obejść i nie próbujemy tego robić.",
+    "faqTitle": "Często zadawane pytania",
+    "faq": {
+      "q1": "Czy to jest bezpieczne?",
+      "a1": "Kopiujemy tylko komponent podpisany przez Google i za każdym razem weryfikujemy jego podpis. Brakujące lub nieprawidłowe podpisy są odrzucane.",
+      "q2": "Czy to omija DRM?",
+      "a2": "Nie. Nie usuwamy DRM ani nie pozyskujemy kluczy. Podłączamy do przeglądarki ten sam komponent, którego używa Chrome.",
+      "q3": "Czy muszę mieć zainstalowanego Chrome?",
+      "a3": "Nie. Zachowujemy własną kopię, więc naprawa działa nawet po usunięciu Chrome. Jeśli nie masz ani Chrome, ani Edge, aplikacja poinformuje Cię, co zainstalować.",
+      "q4": "Co z moimi danymi?",
+      "a4": "Żadne dane nie są nigdzie wysyłane. Aplikacja działa tylko na Twoim komputerze."
+    }
+  },
+  "about": {
+    "title": "Informacje",
+    "version": "Wersja {version}",
+    "tagline": "Chronione wideo w każdej przeglądarce.",
+    "author": "madiseit · madiseit.com",
+    "legal": "Widevine jest znakiem towarowym Google LLC. Chrome, Edge i inne nazwy należą do ich właścicieli. DRMfixer to niezależny projekt, który nie jest powiązany z Google ani innymi wymienionymi firmami i nie jest przez nie wspierany."
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "watchBg": "Monitoruj w tle",
+    "watchBgHint": "Przywraca ochronę po aktualizacjach przeglądarki",
+    "addManual": "Dodaj przeglądarkę ręcznie…",
+    "addManualPrompt": "Wpisz ścieżkę do pliku .exe przeglądarki:",
+    "exeFilterName": "Przeglądarka (.exe)",
+    "theme": "Motyw",
+    "themeSystem": "Systemowy",
+    "themeLight": "Jasny",
+    "themeDark": "Ciemny",
+    "language": "Język",
+    "languageSystem": "Język systemu",
+    "about": "Informacje",
+    "aboutMeta": "madiseit · madiseit.com · MIT",
+    "uninstall": "Odinstaluj DRMfixer"
+  },
+  "empty": {
+    "noDonorsTitle": "Wymagany Chrome lub Edge",
+    "noDonorsBody": "Możesz je później usunąć. Zachowujemy lokalną kopię.",
+    "noDonorsAction": "Otwórz stronę Chrome",
+    "noTargetsTitle": "Wszystkie przeglądarki odtwarzają już chronione wideo",
+    "noTargetsBody": "DRM jest wymagany do odtwarzania chronionych filmów i muzyki. Jeśli wideo nie odtwarza się w innej przeglądarce, dodaj ją ręcznie.",
+    "noTargetsAction": "Dodaj przeglądarkę ręcznie",
+    "loadFailedTitle": "Nie udało się wyszukać przeglądarek",
+    "loadFailedAction": "Ponów",
+    "loadFailedDetails": "Szczegóły"
+  },
+  "elevationDialog": {
+    "title": "Wymagane uprawnienia administratora",
+    "body": "DRMfixer potrzebuje uprawnień do zapisu w folderze programu, aby włączyć ochronę w przeglądarce {browser}.",
+    "cancel": "Anuluj",
+    "confirm": "Kontynuuj"
+  },
+  "closeDialog": {
+    "title": "Zamknąć przeglądarkę?",
+    "body": "Aby wyłączyć chronione wideo, trzeba zamknąć {browser}. Niezapisane dane mogą zostać utracone.",
+    "cancel": "Anuluj",
+    "confirm": "Zamknij i wyłącz"
+  },
+  "adoptedDialog": {
+    "title": "Ochrona w przeglądarce {browser} została dodana ręcznie. Usunąć ją?",
+    "body": "Skopiowane pliki ochrony zostaną usunięte z tej przeglądarki.",
+    "cancel": "Anuluj",
+    "confirm": "Usuń"
+  },
+  "error": {
+    "needs-elevation": "Do zapisu w folderze przeglądarki wymagane są uprawnienia administratora.",
+    "no-donor": "Nie znaleziono prawidłowego źródła ochrony. Zainstaluj Chrome lub Edge.",
+    "target-running": "Zamknij przeglądarkę przed aktualizacją ochrony i spróbuj ponownie.",
+    "corrupt": "Pliki ochrony są uszkodzone.",
+    "missing": "Brakuje plików ochrony.",
+    "target-gone": "Nie można znaleźć folderu przeglądarki.",
+    "donor-gone": "Nie można znaleźć źródła ochrony.",
+    "rollback": "Weryfikacja nie powiodła się, a zmiany zostały wycofane.",
+    "not-found": "Nie można znaleźć wybranej przeglądarki.",
+    "not-implemented": "Weryfikacja odtwarzania będzie dostępna po podłączeniu kontroli EME.",
+    "load-failed": "Nie udało się wyszukać zainstalowanych przeglądarek.",
+    "unknown": "Operacja nie powiodła się. Spróbuj ponownie."
+  },
+  "toast": {
+    "verified": "Działa",
+    "checkOk": "Działa",
+    "checkFailed": "Nie działa, próba użycia innej wersji",
+    "checkUnavailable": "Weryfikacja odtwarzania nie jest jeszcze dostępna",
+    "restarted": "Uruchomiono ponownie {browser}",
+    "retried": "Ponawianie konfiguracji ochrony dla przeglądarki {browser}…",
+    "addedManual": "Dodano przeglądarkę do listy",
+    "addedCustom": "Dodano przeglądarkę do listy",
+    "addCustomFailed": "Nie udało się dodać przeglądarki z tej ścieżki",
+    "uninstall": "Odinstalowywanie będzie dostępne w następnym zadaniu",
+    "actionFailed": "Nie udało się zaktualizować ochrony w przeglądarce {browser}"
+  },
+  "gallery": {
+    "title": "Galeria",
+    "subtitle": "Wszystkie stany komponentów",
+    "sections": {
+      "rows": "Stany BrowserRow",
+      "sourceAndFooter": "SourceNote i FooterBar",
+      "empty": "EmptyState (oba warianty)",
+      "overlays": "LimitsDialog i SettingsSheet"
+    },
+    "openLimits": "Otwórz LimitsDialog",
+    "openSettings": "Otwórz SettingsSheet"
+  },
+  "count": {
+    "browsers": {
+      "one": "{count} przeglądarka",
+      "few": "{count} przeglądarki",
+      "many": "{count} przeglądarek",
+      "other": "{count} przeglądarki"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "p) only Firefox gmp-widevinecdm -> re-layout to Chromium in store & Helium",
+  "action": "check-source",
+  "files": {
+    "C:\\Program Files\\Mozilla Firefox\\firefox.exe": "__PE_X64__",
+    "C:\\Users\\TestUser\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\abc.default\\gmp-widevinecdm\\4.10.3112.0\\manifest.json": "{\"name\":\"WidevineCdm\",\"version\":\"4.10.3112.0\",\"platforms\":[{\"os\":\"win\",\"arch\":\"x64\",\"sub_package_path\":\"_platform_specific/win_x64\"}]}",
+    "C:\\Users\\TestUser\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\abc.default\\gmp-widevinecdm\\4.10.3112.0\\LICENSE": "license",
+    "C:\\Users\\TestUser\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\abc.default\\gmp-widevinecdm\\4.10.3112.0\\widevinecdm.dll": "__PE_X64__",
+    "C:\\Users\\TestUser\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\abc.default\\gmp-widevinecdm\\4.10.3112.0\\widevinecdm.dll.sig": "sig",
+    "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\Application\\chrome.exe": "__PE_X64__",
+    "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\Application\\0.22.6.1\\chrome.dll": "__PE_X64__",
+    "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\User Data\\Local State": "{\"updateclientdata\":{\"apps\":{\"oimompecagnajdejgnnjijobebaeigek\":{\"cohort\":\"1:0:\"}}}}"
+  },
+  "exec": {},
+  "binding": {
+    "targetId": "helium",
+    "strategy": "component",
+    "autoRepair": true
+  },
+  "expect": {
+    "before": { "kind": "missing" },
+    "after": { "kind": "ok", "cdmVersion": "4.10.3112.0" },
+    "changed": true,
+    "sourceName": "Firefox",
+    "exists": [
+      "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\User Data\\WidevineCdm\\4.10.3112.0\\manifest.json",
+      "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\User Data\\WidevineCdm\\4.10.3112.0\\_platform_specific\\win_x64\\widevinecdm.dll",
+      "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\User Data\\WidevineCdm\\4.10.3112.0\\_platform_specific\\win_x64\\widevinecdm.dll.sig"
+    ]
+  }
+}

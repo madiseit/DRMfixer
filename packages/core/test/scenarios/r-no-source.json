@@ -1,0 +1,21 @@
+{
+  "name": "r) no donors and empty store -> listTargets.noSource is true",
+  "action": "no-source",
+  "files": {
+    "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\Application\\chrome.exe": "__PE_X64__",
+    "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\Application\\0.22.6.1\\chrome.dll": "__PE_X64__",
+    "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\User Data\\Local State": "{}"
+  },
+  "exec": {},
+  "binding": {
+    "targetId": "helium",
+    "strategy": "component",
+    "autoRepair": true
+  },
+  "expect": {
+    "before": { "kind": "missing" },
+    "after": { "kind": "missing" },
+    "changed": false,
+    "noSource": true
+  }
+}

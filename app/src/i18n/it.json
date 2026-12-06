@@ -1,0 +1,180 @@
+{
+  "app": {
+    "name": "DRMfixer",
+    "gallery": "Galleria",
+    "home": "Home"
+  },
+  "window": {
+    "minimize": "Riduci a icona",
+    "close": "Chiudi"
+  },
+  "home": {
+    "title": "Video protetto",
+    "lead": "Attivalo se film o musica non vengono riprodotti nel browser.",
+    "builtIn": "Funziona già senza DRMfixer: {browsers}.",
+    "loadingLabel": "Ricerca dei browser",
+    "stillSearching": "Ricerca dei browser in corso…"
+  },
+  "rowStatus": {
+    "ok": "Funziona",
+    "needsRestart": "Riavvia il browser",
+    "off": "Disattivato",
+    "native": "DRM già incluso",
+    "working": "Attivazione…",
+    "fixing": "Riparazione…",
+    "failed": "Impossibile attivare"
+  },
+  "rowDetails": {
+    "source": "Origine",
+    "version": "Versione",
+    "updates": "Aggiornamenti del browser",
+    "updatesValue": "controllati all'accesso e ogni settimana",
+    "restart": "Riavvia {browser}",
+    "verify": "Verifica",
+    "verifying": "Verifica in corso…",
+    "retry": "Riprova",
+    "toggleLabel": "Dettagli di {browser}",
+    "switchLabel": "Video protetto in {browser}"
+  },
+  "sourceNote": {
+    "from": "La protezione proviene da {browser}, già installato. Non viene scaricato nulla."
+  },
+  "footer": {
+    "howItWorks": "Come funziona?",
+    "settings": "Impostazioni"
+  },
+  "limits": {
+    "title": "Cosa funziona",
+    "subtitle": "Usa la protezione locale a livello software, senza aggiramenti né server esterni.",
+    "worksLabel": "Di solito funziona",
+    "worksList": "YouTube, Spotify, Crunchyroll, Deezer",
+    "limitedLabel": "Potrebbe non funzionare",
+    "limitedList": "Netflix, Prime Video, Disney+"
+  },
+  "help": {
+    "title": "Come funziona?",
+    "problemTitle": "Il video non viene riprodotto, ma funziona in Chrome?",
+    "problemP1": "Film, serie, musica e dirette sono spesso protetti dalla copia. Questa protezione si chiama **DRM**. Per riprodurre questo tipo di video, il browser ha bisogno di un componente speciale chiamato **Widevine**.",
+    "problemP2": "Chrome ed Edge lo includono. Molti altri browser basati su Chromium (Helium, Thorium, ungoogled-chromium e simili) no. In questi casi compare una schermata nera o un messaggio come \"La riproduzione di contenuti protetti non è attivata\" oppure \"È necessario Widevine\".",
+    "whatTitle": "Cosa fa DRMfixer",
+    "whatBody": "DRMfixer prende Widevine da Chrome, Edge o da un altro browser già installato sul computer e lo collega al browser in cui il video non viene riprodotto. Non viene scaricato nulla da Internet. Attiva l'interruttore, riavvia il browser e il video verrà riprodotto.",
+    "keepTitle": "Per farlo funzionare sempre.",
+    "keepBody": "I browser si aggiornano e il componente collegato potrebbe scomparire o diventare obsoleto. DRMfixer lo controlla all'accesso e una volta alla settimana e lo ripara automaticamente. Non devi fare nulla.",
+    "worksTitle": "Cosa funziona",
+    "worksOkLabel": "Di solito funziona",
+    "worksOkList": "YouTube (film e contenuti protetti), web player di Spotify, Crunchyroll, Deezer e molti altri servizi.",
+    "worksLimitedLabel": "Potrebbe non funzionare o essere limitato a una bassa qualità",
+    "worksLimitedList": "Netflix, Prime Video, Disney+ e simili. Richiedono un browser certificato, mentre noi forniamo protezione a livello software (L3). Non è possibile aggirare questa limitazione e non ci proviamo.",
+    "faqTitle": "Domande frequenti",
+    "faq": {
+      "q1": "È sicuro?",
+      "a1": "Copiamo solo il componente firmato da Google e verifichiamo la firma ogni volta. Le firme mancanti o di terze parti vengono rifiutate.",
+      "q2": "È un modo per aggirare il DRM?",
+      "a2": "No. Non rimuoviamo il DRM né otteniamo chiavi. Colleghiamo semplicemente al tuo browser lo stesso componente usato da Chrome.",
+      "q3": "Devo tenere Chrome?",
+      "a3": "No. Conserviamo una nostra copia, quindi le riparazioni funzionano anche se Chrome viene rimosso. Se non è installato né Chrome né Edge, l'app ti dirà cosa installare.",
+      "q4": "E i miei dati?",
+      "a4": "Non viene inviato nulla. L'app funziona solo sul tuo computer."
+    }
+  },
+  "about": {
+    "title": "Informazioni",
+    "version": "Versione {version}",
+    "tagline": "Video protetto in qualsiasi browser.",
+    "author": "madiseit · madiseit.com",
+    "legal": "Widevine è un marchio di Google LLC. Chrome, Edge e gli altri nomi appartengono ai rispettivi proprietari. DRMfixer è un progetto indipendente, non affiliato né approvato da Google o dalle altre aziende menzionate."
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "watchBg": "Controlla in background",
+    "watchBgHint": "Ripristina la protezione dopo gli aggiornamenti del browser",
+    "addManual": "Aggiungi browser manualmente…",
+    "addManualPrompt": "Inserisci il percorso del file .exe del browser:",
+    "exeFilterName": "Browser (.exe)",
+    "theme": "Tema",
+    "themeSystem": "Sistema",
+    "themeLight": "Chiaro",
+    "themeDark": "Scuro",
+    "language": "Lingua",
+    "languageSystem": "Come nel sistema",
+    "about": "Informazioni",
+    "aboutMeta": "madiseit · madiseit.com · MIT",
+    "uninstall": "Disinstalla DRMfixer"
+  },
+  "empty": {
+    "noDonorsTitle": "È necessario Chrome o Edge",
+    "noDonorsBody": "Puoi rimuoverlo in seguito. Conserviamo una copia locale.",
+    "noDonorsAction": "Apri la pagina di Chrome",
+    "noTargetsTitle": "Tutti i browser riproducono già i video protetti",
+    "noTargetsBody": "Il DRM è necessario per film e musica protetti. Se un video non viene riprodotto in un altro browser, aggiungilo manualmente.",
+    "noTargetsAction": "Aggiungi browser manualmente",
+    "loadFailedTitle": "Impossibile cercare i browser",
+    "loadFailedAction": "Riprova",
+    "loadFailedDetails": "Dettagli"
+  },
+  "elevationDialog": {
+    "title": "È necessario l'accesso amministratore",
+    "body": "DRMfixer deve poter scrivere nella cartella dei programmi per attivare la protezione in {browser}.",
+    "cancel": "Annulla",
+    "confirm": "Continua"
+  },
+  "closeDialog": {
+    "title": "Chiudere il browser?",
+    "body": "Per disattivare il video protetto bisogna chiudere {browser}. I dati non salvati potrebbero andare persi.",
+    "cancel": "Annulla",
+    "confirm": "Chiudi e disattiva"
+  },
+  "adoptedDialog": {
+    "title": "La protezione in {browser} è stata aggiunta manualmente. Rimuoverla?",
+    "body": "I file di protezione copiati verranno rimossi da questo browser.",
+    "cancel": "Annulla",
+    "confirm": "Rimuovi"
+  },
+  "error": {
+    "needs-elevation": "È necessaria l'autorizzazione di amministratore per scrivere nella cartella del browser.",
+    "no-donor": "Non è stata trovata una fonte di protezione valida. Installa Chrome o Edge.",
+    "target-running": "Chiudi il browser prima di aggiornare la protezione e riprova.",
+    "corrupt": "I file di protezione sono danneggiati.",
+    "missing": "Mancano i file di protezione.",
+    "target-gone": "Impossibile trovare la cartella del browser.",
+    "donor-gone": "Impossibile trovare la fonte di protezione.",
+    "rollback": "La verifica non è riuscita e le modifiche sono state annullate.",
+    "not-found": "Impossibile trovare il browser selezionato.",
+    "not-implemented": "La verifica della riproduzione sarà disponibile quando verrà integrato il controllo EME.",
+    "load-failed": "Impossibile cercare i browser installati.",
+    "unknown": "Operazione non riuscita. Riprova."
+  },
+  "toast": {
+    "verified": "Funziona",
+    "checkOk": "Funziona",
+    "checkFailed": "Non funziona, provo un'altra versione",
+    "checkUnavailable": "La verifica della riproduzione non è ancora disponibile",
+    "restarted": "{browser} riavviato",
+    "retried": "Nuovo tentativo di configurazione della protezione per {browser}…",
+    "addedManual": "Browser aggiunto all'elenco",
+    "addedCustom": "Browser aggiunto all'elenco",
+    "addCustomFailed": "Impossibile aggiungere un browser da questo percorso",
+    "uninstall": "La disinstallazione sarà disponibile nella prossima attività",
+    "actionFailed": "Impossibile aggiornare la protezione in {browser}"
+  },
+  "gallery": {
+    "title": "Galleria",
+    "subtitle": "Tutti gli stati dei componenti",
+    "sections": {
+      "rows": "Stati di BrowserRow",
+      "sourceAndFooter": "SourceNote e FooterBar",
+      "empty": "EmptyState (entrambe le varianti)",
+      "overlays": "LimitsDialog e SettingsSheet"
+    },
+    "openLimits": "Apri LimitsDialog",
+    "openSettings": "Apri SettingsSheet"
+  },
+  "count": {
+    "browsers": {
+      "one": "{count} browser",
+      "few": "{count} browser",
+      "many": "{count} browser",
+      "other": "{count} browser"
+    }
+  }
+}

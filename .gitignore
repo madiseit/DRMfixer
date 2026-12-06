@@ -1,0 +1,22 @@
+node_modules
+dist
+target
+*.log
+.vite
+app/src-tauri/gen
+.DS_Store
+Thumbs.db
+app/public/dev-icons/
+
+# личное и черновики блога, не публикуем
+docs/blog/
+.claude/
+
+# внутренние планы и промпты агентов, не публикуем
+PLAN.md
+PROMPTS.md
+AGENTS.md
+.github/copilot-instructions.md
+docs/progress.md
+
+release/

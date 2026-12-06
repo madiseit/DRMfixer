@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Проверка защищённого видео</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family:
+          -apple-system, "Segoe UI Variable Text", "Segoe UI", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background: #f5f5f7;
+        color: rgba(0, 0, 0, 0.88);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          background: #1c1c1e;
+          color: rgba(255, 255, 255, 0.92);
+        }
+
+        .secondary {
+          color: rgba(255, 255, 255, 0.6);
+        }
+
+        details {
+          border-color: rgba(255, 255, 255, 0.12);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: grid;
+        min-width: 280px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        padding: 24px;
+        place-items: center;
+      }
+
+      main {
+        width: min(100%, 520px);
+        text-align: center;
+      }
+
+      h1 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: -0.3px;
+      }
+
+      .status-dot {
+        flex: 0 0 10px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #8e8e93;
+      }
+
+      .status-dot.success {
+        background: #34c759;
+      }
+
+      .status-dot.error {
+        background: #ff3b30;
+      }
+
+      .secondary {
+        margin: 12px 0 0;
+        color: rgba(0, 0, 0, 0.55);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .close-hint {
+        margin-top: 6px;
+      }
+
+      details {
+        margin: 22px auto 0;
+        padding: 12px 14px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 10px;
+        text-align: left;
+      }
+
+      summary {
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      pre {
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        margin: 12px 0 0;
+        font-family: ui-monospace, "SF Mono", Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        main {
+          animation: appear 180ms ease-out both;
+        }
+
+        @keyframes appear {
+          from {
+            opacity: 0;
+            transform: translateY(4px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main aria-live="polite" aria-busy="true">
+      <h1>
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="title">Проверяем…</span>
+      </h1>
+      <p class="secondary" id="message">Проверяем поддержку защищённого видео в браузере.</p>
+      <p class="secondary close-hint" id="close-hint">Можно закрыть эту вкладку</p>
+      <details id="details" hidden>
+        <summary id="details-label">Подробности</summary>
+        <pre id="error"></pre>
+      </details>
+    </main>
+    <script>
+      (() => {
+        const keySystem = "com.widevine.alpha";
+        const robustness = "SW_SECURE_CRYPTO";
+        const token = new URLSearchParams(location.search).get("token") || "";
+        const language = navigator.language.toLowerCase().startsWith("ru") ? "ru" : "en";
+        const copy = {
+          ru: {
+            titlePending: "Проверяем…",
+            messagePending: "Проверяем поддержку защищённого видео в браузере.",
+            titleSuccess: "Защищённое видео работает",
+            messageSuccess: "Браузер готов воспроизводить защищённое видео.",
+            titleFailure: "Защищённое видео недоступно",
+            messageFailure: "Этот браузер не смог запустить защищённое видео.",
+            close: "Можно закрыть эту вкладку",
+            details: "Подробности",
+            timeout: "Проверка превысила лимит времени.",
+          },
+          en: {
+            titlePending: "Checking…",
+            messagePending: "Checking protected video support in this browser.",
+            titleSuccess: "Protected video is working",
+            messageSuccess: "This browser is ready to play protected video.",
+            titleFailure: "Protected video is unavailable",
+            messageFailure: "This browser could not start protected video.",
+            close: "You can close this tab",
+            details: "Details",
+            timeout: "The check exceeded its time limit.",
+          },
+        }[language];
+        const main = document.querySelector("main");
+        const dot = document.querySelector(".status-dot");
+        const title = document.querySelector("#title");
+        const message = document.querySelector("#message");
+        const closeHint = document.querySelector("#close-hint");
+        const details = document.querySelector("#details");
+        const detailsLabel = document.querySelector("#details-label");
+        const errorText = document.querySelector("#error");
+
+        document.documentElement.lang = language;
+        document.title = language === "ru" ? "Проверка защищённого видео" : "Protected video check";
+        title.textContent = copy.titlePending;
+        message.textContent = copy.messagePending;
+        closeHint.textContent = copy.close;
+        detailsLabel.textContent = copy.details;
+
+        async function sendResult(result) {
+          try {
+            await fetch("/result?token=" + encodeURIComponent(token), {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(result),
+              keepalive: true,
+            });
+          } catch {
+            // The local result endpoint may already have closed after receiving the response.
+          }
+        }
+
+        function showResult(result) {
+          main.setAttribute("aria-busy", "false");
+          dot.classList.add(result.ok ? "success" : "error");
+          title.textContent = result.ok ? copy.titleSuccess : copy.titleFailure;
+          message.textContent = result.ok ? copy.messageSuccess : copy.messageFailure;
+          if (result.error) {
+            errorText.textContent = result.error === "timeout" ? copy.timeout : result.error;
+            details.hidden = false;
+          }
+          void sendResult(result);
+        }
+
+        let timeoutId;
+        const timeout = new Promise((_, reject) => {
+          timeoutId = setTimeout(() => reject(new Error("timeout")), 10000);
+        });
+
+        const check = (async () => {
+          const configs = (withRobustness) => [
+            {
+              initDataTypes: ["cenc"],
+              videoCapabilities: [
+                withRobustness
+                  ? { contentType: 'video/mp4; codecs="avc1.42E01E"', robustness }
+                  : { contentType: 'video/mp4; codecs="avc1.42E01E"' },
+              ],
+              audioCapabilities: [{ contentType: 'audio/mp4; codecs="mp4a.40.2"' }],
+            },
+          ];
+
+          let usedRobustness = robustness;
+          let access;
+          try {
+            access = await navigator.requestMediaKeySystemAccess(keySystem, configs(true));
+          } catch {
+            usedRobustness = "none";
+            access = await navigator.requestMediaKeySystemAccess(keySystem, configs(false));
+          }
+          await access.createMediaKeys();
+          return { ok: true, robustness: usedRobustness };
+        })();
+
+        Promise.race([check, timeout])
+          .then((res) => {
+            clearTimeout(timeoutId);
+            showResult({ ok: true, keySystem, robustness: res.robustness, userAgent: navigator.userAgent });
+          })
+          .catch((error) => {
+            clearTimeout(timeoutId);
+            const reason =
+              error instanceof Error && error.message === "timeout"
+                ? "timeout"
+                : error instanceof Error
+                  ? error.message || error.name || "Unknown error"
+                  : String(error) || "Unknown error";
+            showResult({ ok: false, keySystem, robustness: "none", error: reason, userAgent: navigator.userAgent });
+          });
+      })();
+    </script>
+  </body>
+</html>

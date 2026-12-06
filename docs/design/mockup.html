@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>DRMfixer — макет v2 (простой UX)</title>
+<style>
+  :root {
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Inter, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: #E9E9EE; padding: 40px; display: flex; gap: 40px; align-items: flex-start; justify-content: center; -webkit-font-smoothing: antialiased; }
+
+  .win { width: 480px; height: 600px; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+         --bg: #F5F5F7; --card: #FFFFFF; --line: rgba(0,0,0,.07); --text: rgba(0,0,0,.88); --muted: rgba(0,0,0,.52);
+         --accent: #007AFF; --green: #34C759; --orange: #FF9500; --gray: #AEAEB2; --hover: rgba(0,0,0,.03);
+         --switch-off: #E3E3E8; --chip: rgba(0,0,0,.05);
+         background: var(--bg); color: var(--text); outline: 1px solid rgba(0,0,0,.12); }
+  .win.dark { --bg: #1C1C1E; --card: #2C2C2E; --line: rgba(255,255,255,.07); --text: rgba(255,255,255,.92); --muted: rgba(255,255,255,.55);
+              --accent: #0A84FF; --green: #30D158; --orange: #FF9F0A; --gray: #636366; --hover: rgba(255,255,255,.04);
+              --switch-off: #48484A; --chip: rgba(255,255,255,.07); outline-color: rgba(255,255,255,.1); }
+
+  /* title bar */
+  .tb { height: 40px; display: flex; align-items: center; padding: 0 6px 0 16px; flex-shrink: 0; }
+  .tb .name { font-size: 12px; font-weight: 600; color: var(--muted); flex: 1; }
+  .tb button { width: 40px; height: 32px; border: 0; background: none; color: var(--muted); border-radius: 6px; font-size: 14px; }
+
+  .content { flex: 1; padding: 8px 28px 0; display: flex; flex-direction: column; }
+  h1 { font-size: 24px; font-weight: 700; letter-spacing: -.4px; }
+  .lead { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
+  .label { font-size: 11px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); margin: 24px 0 8px 14px; }
+  .group { background: var(--card); border-radius: 14px; border: 1px solid var(--line); overflow: hidden; }
+
+  .row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 60px; cursor: default; }
+  .row + .row, .row + .details, .details + .row { border-top: 1px solid var(--line); }
+  .row:hover { background: var(--hover); }
+  .ico { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #fff; flex-shrink: 0; }
+  .meta { flex: 1; min-width: 0; }
+  .meta b { display: block; font-size: 14px; font-weight: 600; }
+  .st { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gray); }
+  .ok .dot { background: var(--green); } .ok { color: var(--green); }
+  .warn .dot { background: var(--orange); } .warn { color: var(--orange); }
+
+  /* iOS switch */
+  .sw { position: relative; width: 42px; height: 26px; flex-shrink: 0; }
+  .sw input { display: none; }
+  .sw span { position: absolute; inset: 0; border-radius: 13px; background: var(--switch-off); transition: background .2s; }
+  .sw span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff;
+                    box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+  .sw input:checked + span { background: var(--green); }
+  .sw input:checked + span::after { transform: translateX(16px); }
+
+  .details { padding: 4px 14px 14px 60px; background: var(--card); }
+  .kv { display: grid; grid-template-columns: 110px 1fr; row-gap: 6px; font-size: 12px; }
+  .kv dt { color: var(--muted); } .kv dd { color: var(--text); }
+  .actions { display: flex; gap: 8px; margin-top: 12px; }
+  .btn { height: 30px; padding: 0 14px; border-radius: 8px; border: 0; font: 600 12px var(--font); background: var(--chip); color: var(--text); }
+  .btn.primary { background: var(--accent); color: #fff; }
+
+  .note { font-size: 12px; color: var(--muted); margin: 10px 14px 0; display: flex; gap: 6px; align-items: center; }
+  .builtin { display: flex; align-items: center; gap: 8px; margin: 10px 14px 0; font-size: 12px; color: var(--muted); }
+  .mini { width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #fff; }
+
+  .footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding: 14px 28px 18px; font-size: 12px; }
+  .footer a { color: var(--accent); text-decoration: none; }
+  .gear { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: var(--muted); }
+  .gear:hover { background: var(--hover); }
+
+  .caption { font: 600 12px var(--font); color: #6E6E73; text-align: center; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<template id="tpl">
+  <div class="tb"><span class="name">DRMfixer</span><button>—</button><button>✕</button></div>
+  <div class="content">
+    <h1>Защищённое видео</h1>
+    <p class="lead">Включите для браузера — и фильмы, музыка и трансляции с защитой начнут воспроизводиться.</p>
+
+    <div class="label">Ваши браузеры</div>
+    <div class="group">
+      <div class="row">
+        <div class="ico" style="background:#5E5CE6">H</div>
+        <div class="meta"><b>Helium</b><span class="st ok"><i class="dot"></i>Работает</span></div>
+        <label class="sw"><input type="checkbox" checked><span></span></label>
+      </div>
+      <div class="row">
+        <div class="ico" style="background:#FF9F0A">T</div>
+        <div class="meta"><b>Thorium</b><span class="st warn"><i class="dot"></i>Перезапустите браузер</span></div>
+        <label class="sw"><input type="checkbox" checked><span></span></label>
+      </div>
+      <div class="details" data-expanded>
+        <dl class="kv">
+          <dt>Источник</dt><dd>Google Chrome</dd>
+          <dt>Версия</dt><dd>4.10.3112.0</dd>
+          <dt>Обновления</dt><dd>не мешают — проверяем каждый день</dd>
+        </dl>
+        <div class="actions"><button class="btn primary">Перезапустить Thorium</button><button class="btn">Проверить</button></div>
+      </div>
+      <div class="row">
+        <div class="ico" style="background:#8E8E93">U</div>
+        <div class="meta"><b>Ungoogled Chromium</b><span class="st"><i class="dot"></i>Выключено</span></div>
+        <label class="sw"><input type="checkbox"><span></span></label>
+      </div>
+    </div>
+    <p class="note">Защиту берём из Google Chrome на этом компьютере. Ничего не скачиваем.</p>
+
+    <div class="builtin">Уже умеют сами:
+      <span class="mini" style="background:#34A853">C</span>Chrome
+      <span class="mini" style="background:#0A84FF">E</span>Edge
+    </div>
+  </div>
+  <div class="footer"><a href="#">Как это работает?</a><span class="gear">⚙︎</span></div>
+</template>
+
+<div><p class="caption">Светлая · строка Thorium раскрыта</p><div class="win" id="w1"></div></div>
+<div><p class="caption">Тёмная · все строки свёрнуты</p><div class="win dark" id="w2"></div></div>
+
+<script>
+  const t = document.getElementById('tpl');
+  for (const id of ['w1', 'w2']) document.getElementById(id).appendChild(t.content.cloneNode(true));
+  document.querySelector('#w2 [data-expanded]').remove();
+</script>
+</body>
+</html>

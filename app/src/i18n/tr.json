@@ -1,0 +1,180 @@
+{
+  "app": {
+    "name": "DRMfixer",
+    "gallery": "Galeri",
+    "home": "Ana sayfa"
+  },
+  "window": {
+    "minimize": "Simge durumuna küçült",
+    "close": "Kapat"
+  },
+  "home": {
+    "title": "Korumalı video",
+    "lead": "Filmler veya müzik tarayıcıda oynatılmıyorsa bu seçeneği açın.",
+    "builtIn": "DRMfixer olmadan zaten çalışıyor: {browsers}.",
+    "loadingLabel": "Tarayıcılar aranıyor",
+    "stillSearching": "Tarayıcılar hâlâ aranıyor…"
+  },
+  "rowStatus": {
+    "ok": "Çalışıyor",
+    "needsRestart": "Tarayıcıyı yeniden başlatın",
+    "off": "Kapalı",
+    "native": "DRM zaten dahili",
+    "working": "Etkinleştiriliyor…",
+    "fixing": "Onarılıyor…",
+    "failed": "Etkinleştirilemedi"
+  },
+  "rowDetails": {
+    "source": "Kaynak",
+    "version": "Sürüm",
+    "updates": "Tarayıcı güncellemeleri",
+    "updatesValue": "oturum açıldığında ve haftada bir kontrol edilir",
+    "restart": "{browser} tarayıcısını yeniden başlat",
+    "verify": "Doğrula",
+    "verifying": "Doğrulanıyor…",
+    "retry": "Yeniden dene",
+    "toggleLabel": "{browser} ayrıntıları",
+    "switchLabel": "{browser} içinde korumalı video"
+  },
+  "sourceNote": {
+    "from": "Koruma, zaten yüklü olan {browser} tarayıcısından alınır. Hiçbir şey indirilmez."
+  },
+  "footer": {
+    "howItWorks": "Nasıl çalışır?",
+    "settings": "Ayarlar"
+  },
+  "limits": {
+    "title": "Neler çalışır",
+    "subtitle": "Atlatma veya harici sunucular olmadan, yerel yazılım tabanlı koruma kullanır.",
+    "worksLabel": "Genellikle çalışır",
+    "worksList": "YouTube, Spotify, Crunchyroll, Deezer",
+    "limitedLabel": "Çalışmayabilir",
+    "limitedList": "Netflix, Prime Video, Disney+"
+  },
+  "help": {
+    "title": "Nasıl çalışır?",
+    "problemTitle": "Video oynatılmıyor ama Chrome'da çalışıyor mu?",
+    "problemP1": "Filmler, diziler, müzik ve canlı yayınlar genellikle kopyalanmaya karşı korunur. Bu korumaya **DRM** denir. Böyle bir videoyu oynatmak için tarayıcının **Widevine** adlı özel bir bileşene ihtiyacı vardır.",
+    "problemP2": "Chrome ve Edge bu bileşeni içerir. Chromium tabanlı diğer birçok tarayıcıda (Helium, Thorium, ungoogled-chromium ve benzerleri) bulunmaz. Bu durumda siyah ekran veya \"Korumalı içeriğin oynatılması etkin değil\" ya da \"Widevine gerekli\" gibi bir ileti görürsünüz.",
+    "whatTitle": "DRMfixer ne yapar?",
+    "whatBody": "Widevine'ı Chrome, Edge veya bilgisayarınızda yüklü başka bir tarayıcıdan alır ve videonun oynatılmadığı tarayıcıya bağlar. İnternetten hiçbir şey indirilmez. Anahtarı açın, tarayıcıyı yeniden başlatın ve videoyu oynatın.",
+    "keepTitle": "Sorunsuz çalışmaya devam etsin.",
+    "keepBody": "Tarayıcılar güncellenir; bağlı bileşen kaybolabilir veya eskiyebilir. DRMfixer oturum açıldığında ve haftada bir kontrol eder, gerekirse sessizce onarır. Hiçbir şey yapmanız gerekmez.",
+    "worksTitle": "Neler çalışır",
+    "worksOkLabel": "Genellikle çalışır",
+    "worksOkList": "YouTube (filmler ve korumalı içerikler), Spotify web oynatıcısı, Crunchyroll, Deezer ve daha birçok hizmet.",
+    "worksLimitedLabel": "Çalışmayabilir veya düşük görüntü kalitesiyle sınırlı olabilir",
+    "worksLimitedList": "Netflix, Prime Video, Disney+ ve benzerleri. Sertifikalı bir tarayıcı gerektirirler. Biz yazılım düzeyinde koruma (L3) sağlıyoruz. Bu sınırlama aşılamaz ve bunu denemiyoruz.",
+    "faqTitle": "Sık sorulan sorular",
+    "faq": {
+      "q1": "Güvenli mi?",
+      "a1": "Yalnızca Google tarafından imzalanmış bileşeni kopyalar ve imzayı her seferinde doğrularız. Eksik veya geçersiz imzalar reddedilir.",
+      "q2": "Bu, DRM'yi atlatıyor mu?",
+      "a2": "Hayır. DRM'yi kaldırmıyor veya anahtar elde etmiyoruz. Chrome'un kullandığı bileşenin aynısını tarayıcınıza bağlıyoruz.",
+      "q3": "Chrome'u yüklü tutmam gerekiyor mu?",
+      "a3": "Hayır. Kendi kopyamızı saklarız, böylece Chrome kaldırılsa bile onarım çalışır. Chrome veya Edge yüklü değilse uygulama ne yüklemeniz gerektiğini söyler.",
+      "q4": "Verilerim ne olacak?",
+      "a4": "Hiçbir veri başka bir yere gönderilmez. Uygulama yalnızca bilgisayarınızda çalışır."
+    }
+  },
+  "about": {
+    "title": "Hakkında",
+    "version": "Sürüm {version}",
+    "tagline": "Her tarayıcıda korumalı video.",
+    "author": "madiseit · madiseit.com",
+    "legal": "Widevine, Google LLC'nin ticari markasıdır. Chrome, Edge ve diğer adlar sahiplerine aittir. DRMfixer bağımsız bir projedir; Google veya adı geçen diğer şirketlerle bağlantısı yoktur ve onlar tarafından desteklenmemektedir."
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "watchBg": "Arka planda izle",
+    "watchBgHint": "Tarayıcı güncellemelerinden sonra korumayı geri yükler",
+    "addManual": "Tarayıcıyı elle ekle…",
+    "addManualPrompt": "Tarayıcının .exe dosyasının yolunu girin:",
+    "exeFilterName": "Tarayıcı (.exe)",
+    "theme": "Tema",
+    "themeSystem": "Sistem",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "language": "Dil",
+    "languageSystem": "Sistem varsayılanı",
+    "about": "Hakkında",
+    "aboutMeta": "madiseit · madiseit.com · MIT",
+    "uninstall": "DRMfixer'ı kaldır"
+  },
+  "empty": {
+    "noDonorsTitle": "Chrome veya Edge gerekli",
+    "noDonorsBody": "Daha sonra kaldırabilirsiniz. Yerel bir kopyasını saklarız.",
+    "noDonorsAction": "Chrome sayfasını aç",
+    "noTargetsTitle": "Tüm tarayıcılar korumalı videoyu zaten oynatabiliyor",
+    "noTargetsBody": "Korumalı film ve müzikleri oynatmak için DRM gerekir. Video başka bir tarayıcıda oynatılmıyorsa tarayıcıyı elle ekleyin.",
+    "noTargetsAction": "Tarayıcıyı elle ekle",
+    "loadFailedTitle": "Tarayıcılar aranamadı",
+    "loadFailedAction": "Yeniden dene",
+    "loadFailedDetails": "Ayrıntılar"
+  },
+  "elevationDialog": {
+    "title": "Yönetici izni gerekli",
+    "body": "{browser} içinde korumayı etkinleştirmek için DRMfixer'ın program klasörüne yazma iznine ihtiyacı var.",
+    "cancel": "İptal",
+    "confirm": "Devam et"
+  },
+  "closeDialog": {
+    "title": "Tarayıcı kapatılsın mı?",
+    "body": "Korumalı videoyu kapatmak için {browser} kapatılmalı. Kaydedilmemiş veriler kaybolabilir.",
+    "cancel": "İptal",
+    "confirm": "Kapat ve devre dışı bırak"
+  },
+  "adoptedDialog": {
+    "title": "{browser} içindeki koruma elle eklenmiş. Kaldırılsın mı?",
+    "body": "Kopyalanan koruma dosyaları bu tarayıcıdan kaldırılacak.",
+    "cancel": "İptal",
+    "confirm": "Kaldır"
+  },
+  "error": {
+    "needs-elevation": "Tarayıcı klasörüne yazmak için yönetici izni gerekiyor.",
+    "no-donor": "Geçerli bir koruma kaynağı bulunamadı. Chrome veya Edge yükleyin.",
+    "target-running": "Korumayı güncellemeden önce tarayıcıyı kapatıp yeniden deneyin.",
+    "corrupt": "Koruma dosyaları bozuk.",
+    "missing": "Koruma dosyaları eksik.",
+    "target-gone": "Tarayıcı klasörü bulunamadı.",
+    "donor-gone": "Koruma kaynağı bulunamadı.",
+    "rollback": "Doğrulama başarısız oldu ve değişiklikler geri alındı.",
+    "not-found": "Seçilen tarayıcı bulunamadı.",
+    "not-implemented": "EME denetimi bağlandığında oynatma doğrulaması kullanılabilir olacak.",
+    "load-failed": "Yüklü tarayıcılar aranamadı.",
+    "unknown": "İşlem başarısız oldu. Lütfen yeniden deneyin."
+  },
+  "toast": {
+    "verified": "Çalışıyor",
+    "checkOk": "Çalışıyor",
+    "checkFailed": "Çalışmıyor, başka bir sürüm deneniyor",
+    "checkUnavailable": "Oynatma doğrulaması henüz kullanılamıyor",
+    "restarted": "{browser} yeniden başlatıldı",
+    "retried": "{browser} için koruma kurulumu yeniden deneniyor…",
+    "addedManual": "Tarayıcı listeye eklendi",
+    "addedCustom": "Tarayıcı listeye eklendi",
+    "addCustomFailed": "Bu yoldaki tarayıcı eklenemedi",
+    "uninstall": "Kaldırma özelliği sonraki görevde sunulacak",
+    "actionFailed": "{browser} içindeki koruma güncellenemedi"
+  },
+  "gallery": {
+    "title": "Galeri",
+    "subtitle": "Tüm bileşen durumları",
+    "sections": {
+      "rows": "BrowserRow durumları",
+      "sourceAndFooter": "SourceNote ve FooterBar",
+      "empty": "EmptyState (iki seçenek)",
+      "overlays": "LimitsDialog ve SettingsSheet"
+    },
+    "openLimits": "LimitsDialog öğesini aç",
+    "openSettings": "SettingsSheet öğesini aç"
+  },
+  "count": {
+    "browsers": {
+      "one": "{count} tarayıcı",
+      "few": "{count} tarayıcı",
+      "many": "{count} tarayıcı",
+      "other": "{count} tarayıcı"
+    }
+  }
+}

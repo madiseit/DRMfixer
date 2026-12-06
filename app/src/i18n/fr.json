@@ -1,0 +1,180 @@
+{
+  "app": {
+    "name": "DRMfixer",
+    "gallery": "Galerie",
+    "home": "Accueil"
+  },
+  "window": {
+    "minimize": "Réduire",
+    "close": "Fermer"
+  },
+  "home": {
+    "title": "Vidéo protégée",
+    "lead": "Activez cette option si les films ou la musique ne sont pas lus dans un navigateur.",
+    "builtIn": "Fonctionne déjà sans DRMfixer : {browsers}.",
+    "loadingLabel": "Recherche de navigateurs",
+    "stillSearching": "Recherche de navigateurs en cours…"
+  },
+  "rowStatus": {
+    "ok": "Fonctionne",
+    "needsRestart": "Redémarrer le navigateur",
+    "off": "Désactivé",
+    "native": "DRM déjà intégré",
+    "working": "Activation…",
+    "fixing": "Réparation…",
+    "failed": "Impossible d’activer"
+  },
+  "rowDetails": {
+    "source": "Source",
+    "version": "Version",
+    "updates": "Mises à jour du navigateur",
+    "updatesValue": "vérification à la connexion et chaque semaine",
+    "restart": "Redémarrer {browser}",
+    "verify": "Vérifier",
+    "verifying": "Vérification…",
+    "retry": "Réessayer",
+    "toggleLabel": "Détails de {browser}",
+    "switchLabel": "Vidéo protégée dans {browser}"
+  },
+  "sourceNote": {
+    "from": "La protection provient de {browser}, déjà installé. Aucun téléchargement n’est effectué."
+  },
+  "footer": {
+    "howItWorks": "Comment ça marche ?",
+    "settings": "Paramètres"
+  },
+  "limits": {
+    "title": "Ce qui fonctionnera",
+    "subtitle": "Utilise une protection logicielle locale, sans contournement ni serveurs externes.",
+    "worksLabel": "Fonctionne généralement",
+    "worksList": "YouTube, Spotify, Crunchyroll, Deezer",
+    "limitedLabel": "Peut ne pas fonctionner",
+    "limitedList": "Netflix, Prime Video, Disney+"
+  },
+  "help": {
+    "title": "Comment ça marche ?",
+    "problemTitle": "La vidéo ne se lit pas, mais fonctionne dans Chrome ?",
+    "problemP1": "Les films, séries, morceaux de musique et diffusions en direct sont souvent protégés contre la copie. Cette protection s’appelle **DRM**. Pour lire ce type de vidéo, un navigateur a besoin d’un composant spécial appelé **Widevine**.",
+    "problemP2": "Chrome et Edge l’intègrent. Ce n’est pas le cas de nombreux autres navigateurs basés sur Chromium (Helium, Thorium, ungoogled-chromium et autres). Un écran noir ou un message tel que « La lecture du contenu protégé n’est pas activée » ou « Widevine est nécessaire » s’affiche alors.",
+    "whatTitle": "Ce que fait DRMfixer",
+    "whatBody": "DRMfixer copie Widevine depuis Chrome, Edge ou un autre navigateur déjà installé sur votre ordinateur et le relie au navigateur dans lequel la vidéo ne se lit pas. Rien n’est téléchargé depuis Internet. Activez l’interrupteur, redémarrez le navigateur et la vidéo sera lue.",
+    "keepTitle": "Pour que ça continue de fonctionner.",
+    "keepBody": "Les navigateurs sont mis à jour, et le composant relié peut disparaître ou devenir obsolète. DRMfixer le vérifie à la connexion et une fois par semaine, puis le répare automatiquement. Vous n’avez rien à faire.",
+    "worksTitle": "Ce qui fonctionnera",
+    "worksOkLabel": "Fonctionne généralement",
+    "worksOkList": "YouTube (films et contenus protégés), lecteur Web Spotify, Crunchyroll, Deezer et bien d’autres services.",
+    "worksLimitedLabel": "Peut ne pas fonctionner ou être limité à une faible qualité",
+    "worksLimitedList": "Netflix, Prime Video, Disney+ et autres services similaires. Ils nécessitent un navigateur certifié. Nous fournissons une protection logicielle (L3). Il n’est pas possible de contourner cette restriction, et nous ne le tentons pas.",
+    "faqTitle": "Questions fréquentes",
+    "faq": {
+      "q1": "Est-ce sûr ?",
+      "a1": "Nous ne copions que le composant signé par Google et vérifions sa signature à chaque fois. Les signatures absentes ou provenant d’une autre source sont rejetées.",
+      "q2": "Est-ce un contournement du DRM ?",
+      "a2": "Non. Nous ne supprimons pas le DRM et n’obtenons pas de clés. Nous relions simplement à votre navigateur le même composant que celui utilisé par Chrome.",
+      "q3": "Dois-je garder Chrome ?",
+      "a3": "Non. Nous conservons notre propre copie, les réparations fonctionnent donc même si Chrome est supprimé. Si Chrome et Edge ne sont pas installés, l’application vous indique quoi installer.",
+      "q4": "Et mes données ?",
+      "a4": "Aucune donnée n’est envoyée. L’application fonctionne uniquement sur votre ordinateur."
+    }
+  },
+  "about": {
+    "title": "À propos",
+    "version": "Version {version}",
+    "tagline": "Vidéo protégée dans tous les navigateurs.",
+    "author": "madiseit · madiseit.com",
+    "legal": "Widevine est une marque commerciale de Google LLC. Chrome, Edge et les autres noms appartiennent à leurs propriétaires respectifs. DRMfixer est un projet indépendant, qui n’est ni affilié à Google ou aux autres entreprises citées, ni approuvé par elles."
+  },
+  "settings": {
+    "title": "Paramètres",
+    "watchBg": "Surveiller en arrière-plan",
+    "watchBgHint": "Restaure la protection après les mises à jour du navigateur",
+    "addManual": "Ajouter un navigateur manuellement…",
+    "addManualPrompt": "Saisissez le chemin du fichier .exe du navigateur :",
+    "exeFilterName": "Navigateur (.exe)",
+    "theme": "Thème",
+    "themeSystem": "Système",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "language": "Langue",
+    "languageSystem": "Langue du système",
+    "about": "À propos",
+    "aboutMeta": "madiseit · madiseit.com · MIT",
+    "uninstall": "Désinstaller DRMfixer"
+  },
+  "empty": {
+    "noDonorsTitle": "Chrome ou Edge requis",
+    "noDonorsBody": "Vous pourrez le désinstaller ensuite. Nous en conservons une copie locale.",
+    "noDonorsAction": "Ouvrir la page Chrome",
+    "noTargetsTitle": "Tous les navigateurs lisent déjà les vidéos protégées",
+    "noTargetsBody": "Le DRM est nécessaire pour les films et la musique protégés. Si une vidéo ne se lit pas dans un autre navigateur, ajoutez-le manuellement.",
+    "noTargetsAction": "Ajouter un navigateur manuellement",
+    "loadFailedTitle": "Impossible de rechercher les navigateurs",
+    "loadFailedAction": "Réessayer",
+    "loadFailedDetails": "Détails"
+  },
+  "elevationDialog": {
+    "title": "Accès administrateur requis",
+    "body": "DRMfixer a besoin de l’autorisation d’écrire dans le dossier des programmes pour activer la protection dans {browser}.",
+    "cancel": "Annuler",
+    "confirm": "Continuer"
+  },
+  "closeDialog": {
+    "title": "Fermer le navigateur ?",
+    "body": "Pour désactiver la vidéo protégée, {browser} doit être fermé. Les données non enregistrées peuvent être perdues.",
+    "cancel": "Annuler",
+    "confirm": "Fermer et désactiver"
+  },
+  "adoptedDialog": {
+    "title": "La protection de {browser} a été ajoutée manuellement. La supprimer ?",
+    "body": "Les fichiers de protection copiés seront supprimés de ce navigateur.",
+    "cancel": "Annuler",
+    "confirm": "Supprimer"
+  },
+  "error": {
+    "needs-elevation": "L’autorisation administrateur est requise pour écrire dans le dossier du navigateur.",
+    "no-donor": "Aucune source de protection valide trouvée. Installez Chrome ou Edge.",
+    "target-running": "Fermez le navigateur avant de mettre à jour la protection, puis réessayez.",
+    "corrupt": "Les fichiers de protection sont endommagés.",
+    "missing": "Des fichiers de protection sont manquants.",
+    "target-gone": "Impossible de trouver le dossier du navigateur.",
+    "donor-gone": "Impossible de trouver la source de protection.",
+    "rollback": "La vérification a échoué et les modifications ont été annulées.",
+    "not-found": "Impossible de trouver le navigateur sélectionné.",
+    "not-implemented": "La vérification de lecture sera disponible lorsque le contrôle EME sera intégré.",
+    "load-failed": "Impossible de rechercher les navigateurs installés.",
+    "unknown": "L’opération a échoué. Veuillez réessayer."
+  },
+  "toast": {
+    "verified": "Fonctionne",
+    "checkOk": "Fonctionne",
+    "checkFailed": "Ne fonctionne pas, essai d’une autre version",
+    "checkUnavailable": "La vérification de lecture n’est pas encore disponible",
+    "restarted": "{browser} redémarré",
+    "retried": "Nouvel essai de configuration de la protection pour {browser}…",
+    "addedManual": "Navigateur ajouté à la liste",
+    "addedCustom": "Navigateur ajouté à la liste",
+    "addCustomFailed": "Impossible d’ajouter un navigateur à partir de ce chemin",
+    "uninstall": "La désinstallation sera disponible dans la prochaine tâche",
+    "actionFailed": "Impossible de mettre à jour la protection dans {browser}"
+  },
+  "gallery": {
+    "title": "Galerie",
+    "subtitle": "Tous les états des composants",
+    "sections": {
+      "rows": "États de BrowserRow",
+      "sourceAndFooter": "SourceNote et FooterBar",
+      "empty": "EmptyState (les deux variantes)",
+      "overlays": "LimitsDialog et SettingsSheet"
+    },
+    "openLimits": "Ouvrir LimitsDialog",
+    "openSettings": "Ouvrir SettingsSheet"
+  },
+  "count": {
+    "browsers": {
+      "one": "{count} navigateur",
+      "few": "{count} navigateurs",
+      "many": "{count} navigateurs",
+      "other": "{count} navigateurs"
+    }
+  }
+}

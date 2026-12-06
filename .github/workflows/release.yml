@@ -1,0 +1,188 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    runs-on: windows-latest
+    env:
+      SIGN_CERT_B64: ${{ secrets.WINDOWS_SIGN_CERT }}
+      SIGN_PASSWORD: ${{ secrets.WINDOWS_SIGN_PASSWORD }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo & target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            app/src-tauri/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock', '**/Cargo.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint, Typecheck, Test
+        run: |
+          pnpm lint
+          pnpm typecheck
+          pnpm test
+
+      - name: Build portable executable
+        run: pnpm build
+
+      - name: Sign executable (optional)
+        if: ${{ env.SIGN_CERT_B64 != '' && env.SIGN_PASSWORD != '' }}
+        shell: pwsh
+        run: |
+          $certPath = "$env:RUNNER_TEMP\codesign.pfx"
+          [IO.File]::WriteAllBytes($certPath, [Convert]::FromBase64String($env:SIGN_CERT_B64))
+          $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
+          if ($signtool) {
+            & $signtool sign /fd SHA256 /f $certPath /p $env:SIGN_PASSWORD /tr http://timestamp.digicert.com /td SHA256 app/src-tauri/target/release/DRMfixer.exe
+          }
+          Remove-Item $certPath -Force -ErrorAction SilentlyContinue
+
+      - name: Generate SHA256 checksum
+        shell: pwsh
+        run: |
+          $exe = "app/src-tauri/target/release/DRMfixer.exe"
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  DRMfixer.exe" | Out-File -Encoding ascii "app/src-tauri/target/release/DRMfixer.exe.sha256"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            app/src-tauri/target/release/DRMfixer.exe
+            app/src-tauri/target/release/DRMfixer.exe.sha256
+          generate_release_notes: true
+
+  release-macos:
+    # Экспериментально: собирается на GitHub, на реальном Mac пока не проверялось.
+    continue-on-error: true
+    strategy:
+      matrix:
+        include:
+          - runner: macos-14
+            label: arm64
+          - runner: macos-13
+            label: x64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Test
+        run: |
+          pnpm lint
+          pnpm typecheck
+          pnpm test
+
+      - name: Build dmg
+        working-directory: app
+        run: pnpm tauri build --bundles dmg
+
+      - name: Checksums
+        run: |
+          cd app/src-tauri/target/release/bundle/dmg
+          for f in *.dmg; do mv "$f" "DRMfixer-macos-${{ matrix.label }}.dmg"; done
+          shasum -a 256 DRMfixer-macos-${{ matrix.label }}.dmg > DRMfixer-macos-${{ matrix.label }}.dmg.sha256
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            app/src-tauri/target/release/bundle/dmg/DRMfixer-macos-${{ matrix.label }}.dmg
+            app/src-tauri/target/release/bundle/dmg/DRMfixer-macos-${{ matrix.label }}.dmg.sha256
+
+  release-linux:
+    # Экспериментально: собирается на GitHub, на реальном Linux пока не проверялось.
+    continue-on-error: true
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libssl-dev libxdo-dev
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Test
+        run: |
+          pnpm lint
+          pnpm typecheck
+          pnpm test
+
+      - name: Build AppImage
+        working-directory: app
+        run: pnpm tauri build --bundles appimage
+
+      - name: Checksums
+        run: |
+          cd app/src-tauri/target/release/bundle/appimage
+          for f in *.AppImage; do mv "$f" DRMfixer-linux-x64.AppImage; done
+          sha256sum DRMfixer-linux-x64.AppImage > DRMfixer-linux-x64.AppImage.sha256
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            app/src-tauri/target/release/bundle/appimage/DRMfixer-linux-x64.AppImage
+            app/src-tauri/target/release/bundle/appimage/DRMfixer-linux-x64.AppImage.sha256

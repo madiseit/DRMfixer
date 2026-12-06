@@ -1,0 +1,69 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Minimal capabilities for the main window",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-close",
+    "core:window:allow-hide",
+    "core:window:allow-minimize",
+    "core:window:allow-set-maximizable",
+    "core:window:allow-show",
+    "core:window:allow-start-dragging",
+    "os:default",
+    "process:default",
+    "notification:default",
+    "autostart:default",
+    "cli:default",
+    "log:default",
+    "dialog:default",
+    "opener:default",
+    {
+      "identifier": "fs:scope",
+      "allow": [
+        { "path": "$LOCALAPPDATA/**" },
+        { "path": "$APPDATA/**" },
+        { "path": "$HOME/**" },
+        { "path": "C:/Program Files/**" },
+        { "path": "C:/Program Files (x86)/**" },
+        { "path": "/Applications/**" },
+        { "path": "/opt/**" },
+        { "path": "/usr/lib/**" },
+        { "path": "/usr/lib64/**" }
+      ]
+    },
+    "fs:allow-read-file",
+    "fs:allow-read-text-file",
+    "fs:allow-write-file",
+    "fs:allow-write-text-file",
+    "fs:allow-exists",
+    "fs:allow-stat",
+    "fs:allow-read-dir",
+    "fs:allow-mkdir",
+    "fs:allow-copy-file",
+    "fs:allow-rename",
+    "fs:allow-remove",
+    "fs:allow-watch",
+    "fs:allow-unwatch",
+    {
+      "identifier": "shell:allow-execute",
+      "allow": [
+        { "name": "tasklist", "cmd": "tasklist", "args": true },
+        { "name": "reg", "cmd": "reg", "args": true },
+        { "name": "schtasks", "cmd": "schtasks", "args": true },
+        { "name": "powershell", "cmd": "powershell", "args": true },
+        { "name": "xattr", "cmd": "xattr", "args": true },
+        { "name": "codesign", "cmd": "codesign", "args": true },
+        { "name": "systemctl", "cmd": "systemctl", "args": true },
+        { "name": "launchctl", "cmd": "launchctl", "args": true },
+        { "name": "ps", "cmd": "ps", "args": true },
+        { "name": "taskkill", "cmd": "taskkill", "args": true },
+        { "name": "kill", "cmd": "kill", "args": true },
+        { "name": "sh", "cmd": "sh", "args": true },
+        { "name": "open", "cmd": "open", "args": true },
+        { "name": "id", "cmd": "id", "args": true }
+      ]
+    }
+  ]
+}

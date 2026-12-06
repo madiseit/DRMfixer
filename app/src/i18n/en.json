@@ -1,0 +1,180 @@
+{
+  "app": {
+    "name": "DRMfixer",
+    "gallery": "Gallery",
+    "home": "Home"
+  },
+  "window": {
+    "minimize": "Minimize",
+    "close": "Close"
+  },
+  "home": {
+    "title": "Protected video",
+    "lead": "Turn it on if movies or music won't play in a browser.",
+    "builtIn": "Already have DRM, nothing to fix: {browsers}.",
+    "loadingLabel": "Scanning for browsers",
+    "stillSearching": "Still looking for browsers…"
+  },
+  "rowStatus": {
+    "ok": "Working",
+    "needsRestart": "Restart browser",
+    "off": "Off",
+    "native": "DRM already built in",
+    "working": "Enabling…",
+    "fixing": "Repairing…",
+    "failed": "Couldn’t enable"
+  },
+  "rowDetails": {
+    "source": "Source",
+    "version": "Version",
+    "updates": "Browser updates",
+    "updatesValue": "checked at sign-in and weekly",
+    "restart": "Restart {browser}",
+    "verify": "Verify",
+    "verifying": "Verifying…",
+    "retry": "Retry",
+    "toggleLabel": "Details for {browser}",
+    "switchLabel": "Protected video in {browser}"
+  },
+  "sourceNote": {
+    "from": "Protection comes from {browser}, which is already installed. Nothing is downloaded."
+  },
+  "footer": {
+    "howItWorks": "How does it work?",
+    "settings": "Settings"
+  },
+  "limits": {
+    "title": "What will work",
+    "subtitle": "Uses local software-level protection with no bypassing or external servers.",
+    "worksLabel": "Usually works",
+    "worksList": "YouTube, Spotify, Crunchyroll, Deezer",
+    "limitedLabel": "May not work",
+    "limitedList": "Netflix, Prime Video, Disney+"
+  },
+  "help": {
+    "title": "How does it work?",
+    "problemTitle": "Video won't play, but it works in Chrome?",
+    "problemP1": "Movies, shows, music and live streams are often protected against copying. That protection is called **DRM**. To play such video, a browser needs a special component called **Widevine**.",
+    "problemP2": "Chrome and Edge include it. Many other Chromium-based browsers (Helium, Thorium, ungoogled-chromium and similar) don't. Then you get a black screen or a message like \"Playback of protected content is not enabled\" or \"Widevine is required\".",
+    "whatTitle": "What DRMfixer does",
+    "whatBody": "It takes Widevine from Chrome, Edge or another browser already installed on your computer and connects it to the browser where video doesn't play. Nothing is downloaded from the internet. Turn the switch on, restart the browser, and the video plays.",
+    "keepTitle": "So it doesn't break.",
+    "keepBody": "Browsers update, and the connected component can disappear or get old. DRMfixer checks at sign-in and once a week and quietly repairs it. You don't have to do anything.",
+    "worksTitle": "What will work",
+    "worksOkLabel": "Usually works",
+    "worksOkList": "YouTube (movies and protected content), Spotify web player, Crunchyroll, Deezer and many other services.",
+    "worksLimitedLabel": "May not work or may be limited to low quality",
+    "worksLimitedList": "Netflix, Prime Video, Disney+ and similar. They require a certified browser, and we provide the software level of protection (L3). This can't be worked around, and we don't try.",
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "q1": "Is it safe?",
+      "a1": "We copy only the Google-signed component and verify the signature every time. Missing or foreign signatures are rejected.",
+      "q2": "Is this a DRM bypass?",
+      "a2": "No. We don't remove DRM or obtain keys. We only connect the same component Chrome uses to your browser.",
+      "q3": "Do I need to keep Chrome?",
+      "a3": "No. We keep our own copy, so repairs work even if Chrome is removed. If neither Chrome nor Edge is installed, the app tells you what to install.",
+      "q4": "What about my data?",
+      "a4": "Nothing is sent anywhere. The app works only on your computer."
+    }
+  },
+  "about": {
+    "title": "About",
+    "version": "Version {version}",
+    "tagline": "Protected video in any browser.",
+    "author": "madiseit · madiseit.com",
+    "legal": "Widevine is a trademark of Google LLC. Chrome, Edge and other names belong to their owners. DRMfixer is an independent project, not affiliated with or endorsed by Google or the other companies mentioned."
+  },
+  "settings": {
+    "title": "Settings",
+    "watchBg": "Watch in background",
+    "watchBgHint": "Restores protection after browser updates",
+    "addManual": "Add browser manually…",
+    "addManualPrompt": "Enter the path to the browser .exe file:",
+    "exeFilterName": "Browser (.exe)",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "language": "Language",
+    "languageSystem": "System default",
+    "about": "About",
+    "aboutMeta": "madiseit · madiseit.com · MIT",
+    "uninstall": "Uninstall DRMfixer"
+  },
+  "empty": {
+    "noDonorsTitle": "Chrome or Edge required",
+    "noDonorsBody": "You can remove it afterwards. We keep a local copy.",
+    "noDonorsAction": "Open Chrome page",
+    "noTargetsTitle": "All browsers already play protected video",
+    "noTargetsBody": "DRM is required for protected movies and music. If video won't play in another browser, add it manually.",
+    "noTargetsAction": "Add browser manually",
+    "loadFailedTitle": "Couldn’t scan browsers",
+    "loadFailedAction": "Retry",
+    "loadFailedDetails": "Details"
+  },
+  "elevationDialog": {
+    "title": "Administrator access required",
+    "body": "DRMfixer needs permission to write to the program folder to enable protection in {browser}.",
+    "cancel": "Cancel",
+    "confirm": "Continue"
+  },
+  "closeDialog": {
+    "title": "Close the browser?",
+    "body": "To turn off protected video, {browser} must be closed. Unsaved data may be lost.",
+    "cancel": "Cancel",
+    "confirm": "Close and turn off"
+  },
+  "adoptedDialog": {
+    "title": "Protection in {browser} was added manually. Remove it?",
+    "body": "Copied protection files will be removed from this browser.",
+    "cancel": "Cancel",
+    "confirm": "Remove"
+  },
+  "error": {
+    "needs-elevation": "Administrator permission is required to write to the browser folder.",
+    "no-donor": "No valid protection source found. Install Chrome or Edge.",
+    "target-running": "Close the browser before updating protection and try again.",
+    "corrupt": "Protection files are damaged.",
+    "missing": "Protection files are missing.",
+    "target-gone": "Browser folder could not be found.",
+    "donor-gone": "Protection source could not be found.",
+    "rollback": "Verification failed and changes were rolled back.",
+    "not-found": "Selected browser could not be found.",
+    "not-implemented": "Playback verification will be available once EME check is wired.",
+    "load-failed": "Failed to scan installed browsers.",
+    "unknown": "Operation failed. Please try again."
+  },
+  "toast": {
+    "verified": "Working",
+    "checkOk": "Working",
+    "checkFailed": "Not working, trying another version",
+    "checkUnavailable": "Playback verification is not available yet",
+    "restarted": "{browser} restarted",
+    "retried": "Retrying protection setup for {browser}…",
+    "addedManual": "Browser added to list",
+    "addedCustom": "Browser added to list",
+    "addCustomFailed": "Could not add a browser from that path",
+    "uninstall": "Uninstall will be available in the next task",
+    "actionFailed": "Couldn’t update protection in {browser}"
+  },
+  "gallery": {
+    "title": "Gallery",
+    "subtitle": "All component states",
+    "sections": {
+      "rows": "BrowserRow states",
+      "sourceAndFooter": "SourceNote and FooterBar",
+      "empty": "EmptyState (both variants)",
+      "overlays": "LimitsDialog and SettingsSheet"
+    },
+    "openLimits": "Open LimitsDialog",
+    "openSettings": "Open SettingsSheet"
+  },
+  "count": {
+    "browsers": {
+      "one": "{count} browser",
+      "few": "{count} browsers",
+      "many": "{count} browsers",
+      "other": "{count} browsers"
+    }
+  }
+}

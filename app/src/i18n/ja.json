@@ -1,0 +1,180 @@
+{
+  "app": {
+    "name": "DRMfixer",
+    "gallery": "ギャラリー",
+    "home": "ホーム"
+  },
+  "window": {
+    "minimize": "最小化",
+    "close": "閉じる"
+  },
+  "home": {
+    "title": "保護された動画",
+    "lead": "ブラウザーで映画や音楽を再生できない場合は、オンにしてください。",
+    "builtIn": "DRMfixer なしですでに動作します：{browsers}。",
+    "loadingLabel": "ブラウザーを検索中",
+    "stillSearching": "引き続きブラウザーを検索しています…"
+  },
+  "rowStatus": {
+    "ok": "動作中",
+    "needsRestart": "ブラウザーを再起動",
+    "off": "オフ",
+    "native": "DRM は組み込み済み",
+    "working": "有効化中…",
+    "fixing": "修復中…",
+    "failed": "有効にできませんでした"
+  },
+  "rowDetails": {
+    "source": "ソース",
+    "version": "バージョン",
+    "updates": "ブラウザーの更新",
+    "updatesValue": "サインイン時と週1回に確認",
+    "restart": "{browser} を再起動",
+    "verify": "確認",
+    "verifying": "確認中…",
+    "retry": "再試行",
+    "toggleLabel": "{browser} の詳細",
+    "switchLabel": "{browser} で保護された動画"
+  },
+  "sourceNote": {
+    "from": "保護機能は、インストール済みの {browser} からコピーします。ダウンロードは行いません。"
+  },
+  "footer": {
+    "howItWorks": "仕組みを見る",
+    "settings": "設定"
+  },
+  "limits": {
+    "title": "再生できるサービス",
+    "subtitle": "回避策や外部サーバーを使わず、ローカルのソフトウェア保護を利用します。",
+    "worksLabel": "通常は再生できます",
+    "worksList": "YouTube、Spotify、Crunchyroll、Deezer",
+    "limitedLabel": "再生できない場合があります",
+    "limitedList": "Netflix、Prime Video、Disney+"
+  },
+  "help": {
+    "title": "仕組みを見る",
+    "problemTitle": "動画が再生されないのに、Chrome では再生できる？",
+    "problemP1": "映画、番組、音楽、ライブ配信は、コピー防止のため保護されていることがよくあります。この保護を **DRM** と呼びます。このような動画を再生するには、ブラウザーに **Widevine** という専用コンポーネントが必要です。",
+    "problemP2": "Chrome と Edge には組み込まれています。ほかの多くの Chromium ベースのブラウザー（Helium、Thorium、ungoogled-chromium など）にはありません。その場合、黒い画面や「保護されたコンテンツの再生が有効になっていません」「Widevine が必要です」といったメッセージが表示されます。",
+    "whatTitle": "DRMfixer の機能",
+    "whatBody": "Chrome、Edge、またはパソコンにインストール済みの別のブラウザーから Widevine をコピーし、動画を再生できないブラウザーに接続します。インターネットから何かをダウンロードすることはありません。スイッチをオンにしてブラウザーを再起動すると、動画を再生できます。",
+    "keepTitle": "動作を維持します。",
+    "keepBody": "ブラウザーは更新されるため、接続したコンポーネントが消えたり古くなったりすることがあります。DRMfixer はサインイン時と週1回に確認し、必要に応じて自動で修復します。操作は不要です。",
+    "worksTitle": "再生できるサービス",
+    "worksOkLabel": "通常は再生できます",
+    "worksOkList": "YouTube（映画や保護されたコンテンツ）、Spotify ウェブプレーヤー、Crunchyroll、Deezer など多くのサービス。",
+    "worksLimitedLabel": "再生できない場合や、画質が制限される場合があります",
+    "worksLimitedList": "Netflix、Prime Video、Disney+ などでは認定済みブラウザーが必要です。このアプリが提供するのはソフトウェアレベルの保護（L3）です。この制限を回避することはできず、回避も試みません。",
+    "faqTitle": "よくある質問",
+    "faq": {
+      "q1": "安全ですか？",
+      "a1": "Google の署名が付いたコンポーネントのみをコピーし、毎回署名を検証します。署名がないものや無効な署名は拒否します。",
+      "q2": "DRM を回避するものですか？",
+      "a2": "いいえ。DRM を削除したり、鍵を取得したりすることはありません。Chrome が使用するものと同じコンポーネントをブラウザーに接続するだけです。",
+      "q3": "Chrome を残しておく必要がありますか？",
+      "a3": "いいえ。専用のコピーを保持するため、Chrome を削除しても修復できます。Chrome も Edge もインストールされていない場合は、インストールするものをアプリが案内します。",
+      "q4": "データはどうなりますか？",
+      "a4": "データが外部に送信されることはありません。アプリはお使いのパソコン上でのみ動作します。"
+    }
+  },
+  "about": {
+    "title": "アプリについて",
+    "version": "バージョン {version}",
+    "tagline": "どのブラウザーでも保護された動画を再生。",
+    "author": "madiseit · madiseit.com",
+    "legal": "Widevine は Google LLC の商標です。Chrome、Edge などの名称は各所有者に帰属します。DRMfixer は独立したプロジェクトであり、Google やその他の記載された企業と提携しておらず、これらの企業から承認を受けていません。"
+  },
+  "settings": {
+    "title": "設定",
+    "watchBg": "バックグラウンドで監視",
+    "watchBgHint": "ブラウザーの更新後に保護を復元します",
+    "addManual": "ブラウザーを手動で追加…",
+    "addManualPrompt": "ブラウザーの .exe ファイルのパスを入力してください:",
+    "exeFilterName": "ブラウザー (.exe)",
+    "theme": "テーマ",
+    "themeSystem": "システム",
+    "themeLight": "ライト",
+    "themeDark": "ダーク",
+    "language": "言語",
+    "languageSystem": "システムに合わせる",
+    "about": "アプリについて",
+    "aboutMeta": "madiseit · madiseit.com · MIT",
+    "uninstall": "DRMfixer をアンインストール"
+  },
+  "empty": {
+    "noDonorsTitle": "Chrome または Edge が必要です",
+    "noDonorsBody": "あとで削除できます。ローカルにコピーを保存します。",
+    "noDonorsAction": "Chrome のページを開く",
+    "noTargetsTitle": "すべてのブラウザーで保護された動画を再生できます",
+    "noTargetsBody": "保護された映画や音楽の再生には DRM が必要です。別のブラウザーで動画を再生できない場合は、手動で追加してください。",
+    "noTargetsAction": "ブラウザーを手動で追加",
+    "loadFailedTitle": "ブラウザーを検索できませんでした",
+    "loadFailedAction": "再試行",
+    "loadFailedDetails": "詳細"
+  },
+  "elevationDialog": {
+    "title": "管理者権限が必要です",
+    "body": "{browser} で保護を有効にするには、DRMfixer がプログラムフォルダーに書き込む権限が必要です。",
+    "cancel": "キャンセル",
+    "confirm": "続行"
+  },
+  "closeDialog": {
+    "title": "ブラウザーを閉じますか？",
+    "body": "保護された動画をオフにするには、{browser} を閉じる必要があります。保存していないデータは失われる可能性があります。",
+    "cancel": "キャンセル",
+    "confirm": "閉じてオフにする"
+  },
+  "adoptedDialog": {
+    "title": "{browser} の保護機能は手動で追加されています。削除しますか？",
+    "body": "コピーした保護ファイルをこのブラウザーから削除します。",
+    "cancel": "キャンセル",
+    "confirm": "削除"
+  },
+  "error": {
+    "needs-elevation": "ブラウザーのフォルダーに書き込むには管理者権限が必要です。",
+    "no-donor": "有効な保護ソースが見つかりません。Chrome または Edge をインストールしてください。",
+    "target-running": "保護を更新する前にブラウザーを終了して、もう一度お試しください。",
+    "corrupt": "保護ファイルが破損しています。",
+    "missing": "保護ファイルが見つかりません。",
+    "target-gone": "ブラウザーのフォルダーが見つかりませんでした。",
+    "donor-gone": "保護ソースが見つかりませんでした。",
+    "rollback": "検証に失敗したため、変更を元に戻しました。",
+    "not-found": "選択したブラウザーが見つかりませんでした。",
+    "not-implemented": "EME チェックの接続後に再生確認を利用できるようになります。",
+    "load-failed": "インストール済みブラウザーを検索できませんでした。",
+    "unknown": "操作に失敗しました。もう一度お試しください。"
+  },
+  "toast": {
+    "verified": "動作中",
+    "checkOk": "動作中",
+    "checkFailed": "再生できません。別のバージョンを試しています",
+    "checkUnavailable": "再生確認はまだ利用できません",
+    "restarted": "{browser} を再起動しました",
+    "retried": "{browser} の保護設定を再試行しています…",
+    "addedManual": "ブラウザーをリストに追加しました",
+    "addedCustom": "ブラウザーをリストに追加しました",
+    "addCustomFailed": "指定したパスからブラウザーを追加できませんでした",
+    "uninstall": "アンインストール機能は次のタスクで利用可能になります",
+    "actionFailed": "{browser} の保護を更新できませんでした"
+  },
+  "gallery": {
+    "title": "ギャラリー",
+    "subtitle": "すべてのコンポーネントの状態",
+    "sections": {
+      "rows": "BrowserRow の状態",
+      "sourceAndFooter": "SourceNote と FooterBar",
+      "empty": "EmptyState（両方のパターン）",
+      "overlays": "LimitsDialog と SettingsSheet"
+    },
+    "openLimits": "LimitsDialog を開く",
+    "openSettings": "SettingsSheet を開く"
+  },
+  "count": {
+    "browsers": {
+      "one": "{count} 個のブラウザー",
+      "few": "{count} 個のブラウザー",
+      "many": "{count} 個のブラウザー",
+      "other": "{count} 個のブラウザー"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "e) verify fails after install -> rollback to previous store version",
+  "seedStore": [
+    {
+      "version": "4.10.3000.0",
+      "dll": "__PE_X64__"
+    }
+  ],
+  "files": {
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe": "__PE_X64__",
+    "C:\\Program Files\\Google\\Chrome\\Application\\158.0.8127.91\\chrome.dll": "__PE_X64__",
+    "C:\\Program Files\\Google\\Chrome\\Application\\158.0.8127.91\\WidevineCdm\\manifest.json": "{\"name\":\"WidevineCdm\",\"version\":\"4.10.3112.0\",\"platforms\":[{\"os\":\"win\",\"arch\":\"x64\",\"sub_package_path\":\"_platform_specific/win_x64\"}]}",
+    "C:\\Program Files\\Google\\Chrome\\Application\\158.0.8127.91\\WidevineCdm\\_platform_specific\\win_x64\\widevinecdm.dll": "__PE_X64_ALT__",
+    "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\Application\\chrome.exe": "__PE_X64__",
+    "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\Application\\0.22.6.1\\chrome.dll": "__PE_X64__",
+    "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\Application\\0.22.6.1\\WidevineCdm\\manifest.json": "{\"name\":\"WidevineCdm\",\"version\":\"4.10.3000.0\",\"platforms\":[{\"os\":\"win\",\"arch\":\"x64\",\"sub_package_path\":\"_platform_specific/win_x64\"}]}",
+    "C:\\Users\\TestUser\\AppData\\Local\\imput\\Helium\\Application\\0.22.6.1\\WidevineCdm\\_platform_specific\\win_x64\\widevinecdm.dll": "corrupt-bytes"
+  },
+  "exec": {},
+  "fault": "corrupt-on-verify",
+  "binding": {
+    "targetId": "helium",
+    "donorId": "chrome",
+    "strategy": "bundled",
+    "autoRepair": true
+  },
+  "expect": {
+    "before": { "kind": "corrupt", "reason": "Library architecture mismatch: unknown" },
+    "after": { "kind": "ok", "cdmVersion": "4.10.3000.0" },
+    "changed": false
+  }
+}
