@@ -76,7 +76,7 @@ describe('Zen без защищённого видео', () => {
     expect(cleaned).not.toContain('DRMfixer');
   });
 
-  it('Zen с собственным модулем виден в списке с пометкой nativeDrm и остаётся источником', async () => {
+  it('Zen с собственным модулем уходит в «DRM уже есть» и не подменяется', async () => {
     const own = `${PROFILE}\\gmp-widevinecdm\\4.10.3112.0`;
     const deps = createMemDeps({
       files: {
@@ -87,9 +87,8 @@ describe('Zen без защищённого видео', () => {
       },
     });
     const res = await listTargets(deps);
-    const zen = res.targets.find((t) => t.browser.id === 'zen');
-    expect(zen?.nativeDrm).toBe(true);
-    expect(zen?.enabled).toBe(false);
+    expect(res.targets.some((t) => t.browser.id === 'zen')).toBe(false);
+    expect(res.withDrm.some((d) => d.browser.id === 'zen')).toBe(true);
     expect(res.donors.some((d) => d.browser.id === 'zen')).toBe(true);
   });
 });

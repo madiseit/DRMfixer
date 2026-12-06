@@ -107,13 +107,13 @@ function buildInitialState(
       donors: baseDonors,
       noSource: false,
       targets: baseTargets.map((t) =>
-        t.id === 'thorium'
+        t.id === 'ungoogled-chromium'
           ? {
               ...t,
               status: 'off',
               enabled: false,
-              exePath: 'C:\\Program Files\\Thorium\\Application\\thorium.exe',
-              filePath: 'C:\\Program Files\\Thorium\\Application\\126.0.6478.231\\WidevineCdm',
+              exePath: 'C:\\Program Files\\Chromium\\Application\\chrome.exe',
+              filePath: 'C:\\Program Files\\Chromium\\Application\\126.0.6478.231\\WidevineCdm',
             }
           : t,
       ),
@@ -126,7 +126,7 @@ function buildInitialState(
       donors: baseDonors,
       noSource: false,
       targets: baseTargets.map((t) =>
-        t.id === 'thorium'
+        t.id === 'ungoogled-chromium'
           ? {
               ...t,
               status: 'failed',
@@ -188,7 +188,7 @@ export function createMockCore(scenario: MockScenario = readMockScenario()): Cor
         })),
         donors: state.donors.map((d) => ({ ...d })),
         noSource: state.noSource,
-        builtIn: scenario === 'default' ? ['Zen'] : [],
+        builtIn: scenario === 'default' ? ['Google Chrome', 'Microsoft Edge', 'Zen'] : [],
       };
     },
 

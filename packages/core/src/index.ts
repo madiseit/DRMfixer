@@ -305,6 +305,15 @@ export async function listTargets(deps: Deps): Promise<ListTargetsResult> {
       });
       continue;
     }
+    // Gecko-браузер со своим рабочим модулем: подмена ничего не даёт, а сайты, которые
+    // отказывают такому браузеру (DRM_PROXY_ERROR), модуль не исправит.
+    if (!binding && browser.engine === 'gecko' && nativeGeckoIds.has(browser.id)) {
+      const own = geckoSources.find((g) => g.browser.id === browser.id);
+      if (own) {
+        withDrm.push({ browser, cdmVersion: own.cdm.version });
+        continue;
+      }
+    }
     const enabled = Boolean(binding) || adopted;
 
     const cdmVersion =

@@ -233,7 +233,7 @@ try {
     await saveWebpVariants(await page.screenshot({ type: 'png' }), outDir, 'row-expanded-light');
 
     // failed-light
-    await page.goto(`${BASE_URL}?lang=${lang}&theme=light&mock=failed&expand=thorium#/`, {
+    await page.goto(`${BASE_URL}?lang=${lang}&theme=light&mock=failed&expand=ungoogled-chromium#/`, {
       waitUntil: 'networkidle',
     });
     await hideDevChrome();
