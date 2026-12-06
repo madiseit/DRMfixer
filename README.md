@@ -9,7 +9,14 @@
 
 ## Скачать и запустить
 
-Скачайте DRMfixer.exe со страницы Releases на GitHub и запустите файл.
+| Система | Файл |
+| --- | --- |
+| Windows | [DRMfixer.exe](https://github.com/madiseit/DRMfixer/releases/latest/download/DRMfixer.exe) |
+| macOS, Apple Silicon (бета) | [DRMfixer-macos-arm64.dmg](https://github.com/madiseit/DRMfixer/releases/latest/download/DRMfixer-macos-arm64.dmg) |
+| macOS, Intel (бета) | [DRMfixer-macos-x64.dmg](https://github.com/madiseit/DRMfixer/releases/latest/download/DRMfixer-macos-x64.dmg) |
+| Linux (бета) | [DRMfixer-linux-x64.AppImage](https://github.com/madiseit/DRMfixer/releases/latest/download/DRMfixer-linux-x64.AppImage) |
+
+Все версии и контрольные суммы: [Releases](https://github.com/madiseit/DRMfixer/releases). Скачайте файл для вашей системы и запустите.
 Включите переключатель у нужного браузера и перезапустите браузер.
 Программа не требует установки и прав администратора.
 Включение «Следить в фоне» копирует программу в `%LOCALAPPDATA%\DRMfixer` и создаёт задачу в планировщике.
