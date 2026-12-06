@@ -1,3 +1,19 @@
+## 0.2.1 (2026-12-07)
+
+### Русский
+
+- Zen и другие браузеры на Gecko с собственным рабочим модулем больше не подменяются: они показываются в строке «DRM уже есть, чинить нечего».
+- Firefox без установленной программы, у которого остался только профиль, не попадает в список.
+- Новые скриншоты с иконками браузеров, английский README первым.
+- Известное ограничение: некоторые сервисы, например Кинопоиск, могут отказывать Zen независимо от модуля.
+
+### English
+
+- Zen and other Gecko browsers that already have a working module of their own are no longer replaced. They appear in the "Already have DRM, nothing to fix" line.
+- Firefox that is uninstalled but left a profile behind no longer shows up in the list.
+- New screenshots with browser icons, English README first.
+- Known limitation: some services, for example Kinopoisk, may reject Zen regardless of the module.
+
 ## 0.2.0 (2026-12-07)
 
 ### Русский
